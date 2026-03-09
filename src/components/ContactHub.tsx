@@ -134,6 +134,7 @@ const ContactHub = () => {
   const [hoveredCard, setHoveredCard] = useState<CardType>(null);
   const [activeCard, setActiveCard] = useState<CardType>(null);
   const [sendState, setSendState] = useState<"idle" | "sending" | "sent">("idle");
+  const navigate = useNavigate();
   const { ref, isVisible } = useScrollAnimation(0.1);
 
   const handleSend = () => {
