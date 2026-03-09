@@ -34,7 +34,6 @@ const OurStory = () => {
       <PhaseGlacialWash />
       <PhaseRoast />
       <PhaseSummit />
-      <ContactHub />
       <Footer />
     </div>
   );
