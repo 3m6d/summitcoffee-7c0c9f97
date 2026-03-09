@@ -200,7 +200,7 @@ const MapCarousel = () => {
             </div>
 
             {/* Product image */}
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-4 sm:gap-6">
               <motion.img
                 src={product.image}
                 alt={product.name}
