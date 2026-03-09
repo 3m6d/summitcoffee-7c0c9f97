@@ -117,32 +117,32 @@ const SwiperHero = () => {
               {activeIndex === 0 && (
                 <motion.div
                   key="slide-0"
-                  variants={stagger.container}
+                  variants={containerVariants}
                   initial="initial"
                   animate="animate"
                   exit="exit"
                 >
                   <motion.p
-                    variants={stagger.item}
+                    variants={itemVariants}
                     className="font-body text-xs tracking-[0.4em] uppercase text-muted-foreground mb-4"
                   >
                     The Retail Peak
                   </motion.p>
                   <motion.h1
-                    variants={stagger.item}
+                    variants={itemVariants}
                     className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-foreground leading-tight mb-6"
                   >
                     Elevation in Every Sip.
                   </motion.h1>
                   <motion.p
-                    variants={stagger.item}
+                    variants={itemVariants}
                     className="font-body text-base sm:text-lg text-muted-foreground leading-relaxed mb-8 max-w-md"
                   >
                     Experience the peak of Himalayan coffee. Hand-picked,
                     small-batch, and delivered from the summit to your sanctuary.
                   </motion.p>
                   <motion.button
-                    variants={stagger.item}
+                    variants={itemVariants}
                     onClick={() => navigate("/shop")}
                     className="hero-ghost-btn"
                   >
@@ -155,25 +155,25 @@ const SwiperHero = () => {
               {activeIndex === 1 && (
                 <motion.div
                   key="slide-1"
-                  variants={stagger.container}
+                  variants={containerVariants}
                   initial="initial"
                   animate="animate"
                   exit="exit"
                 >
                   <motion.p
-                    variants={stagger.item}
+                    variants={itemVariants}
                     className="font-body text-xs tracking-[0.4em] uppercase text-muted-foreground mb-4"
                   >
                     The Arabica Standard
                   </motion.p>
                   <motion.h1
-                    variants={stagger.item}
+                    variants={itemVariants}
                     className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-foreground leading-tight mb-6"
                   >
                     100% Himalayan Arabica.
                   </motion.h1>
                   <motion.p
-                    variants={stagger.item}
+                    variants={itemVariants}
                     className="font-body text-base sm:text-lg text-muted-foreground leading-relaxed mb-6 max-w-md"
                   >
                     Utmost care from cherry to cup. Choose the roast that fits
@@ -181,7 +181,7 @@ const SwiperHero = () => {
                   </motion.p>
 
                   {/* Roast Slider */}
-                  <motion.div variants={stagger.item} className="mb-8 max-w-sm">
+                  <motion.div variants={itemVariants} className="mb-8 max-w-sm">
                     <div className="flex items-center gap-2 mb-3">
                       {(["light", "medium", "dark"] as RoastLevel[]).map(
                         (roast) => (
@@ -210,7 +210,7 @@ const SwiperHero = () => {
                   </motion.div>
 
                   <motion.button
-                    variants={stagger.item}
+                    variants={itemVariants}
                     onClick={() => navigate("/shop")}
                     className="hero-ghost-btn"
                   >
@@ -223,25 +223,25 @@ const SwiperHero = () => {
               {activeIndex === 2 && (
                 <motion.div
                   key="slide-2"
-                  variants={stagger.container}
+                  variants={containerVariants}
                   initial="initial"
                   animate="animate"
                   exit="exit"
                 >
                   <motion.p
-                    variants={stagger.item}
+                    variants={itemVariants}
                     className="font-body text-xs tracking-[0.4em] uppercase text-muted-foreground mb-4"
                   >
                     The Source
                   </motion.p>
                   <motion.h1
-                    variants={stagger.item}
+                    variants={itemVariants}
                     className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-foreground leading-tight mb-6"
                   >
                     Direct Origin. Raw Potential.
                   </motion.h1>
                   <motion.div
-                    variants={stagger.item}
+                    variants={itemVariants}
                     className="rounded-sm p-4 mb-8 max-w-md"
                     style={{
                       background:
@@ -256,7 +256,7 @@ const SwiperHero = () => {
                     </p>
                   </motion.div>
                   <motion.button
-                    variants={stagger.item}
+                    variants={itemVariants}
                     onClick={() => navigate("/contact")}
                     className="hero-ghost-btn"
                   >
