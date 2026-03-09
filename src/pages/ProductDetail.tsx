@@ -121,7 +121,7 @@ const ProductDetail = () => {
               {/* Roast selector */}
               <div className="mb-6">
                 <p className="font-body text-xs tracking-[0.2em] uppercase text-muted-foreground mb-3">Choose Your Peak</p>
-                <div className="flex gap-3">
+                <div className="flex flex-wrap gap-2 sm:gap-3">
                   {roastOptions.map((r) => (
                     <button
                       key={r.level}
