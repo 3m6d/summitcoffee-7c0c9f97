@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Coffee, Store, Leaf, X, Send, CheckCircle } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import nepalSvg from "@/assets/nepal-districts.svg";
@@ -133,6 +134,7 @@ const ContactHub = () => {
   const [hoveredCard, setHoveredCard] = useState<CardType>(null);
   const [activeCard, setActiveCard] = useState<CardType>(null);
   const [sendState, setSendState] = useState<"idle" | "sending" | "sent">("idle");
+  const navigate = useNavigate();
   const { ref, isVisible } = useScrollAnimation(0.1);
 
   const handleSend = () => {
@@ -198,7 +200,7 @@ const ContactHub = () => {
                 }}
                 onMouseEnter={() => setHoveredCard(card.id)}
                 onMouseLeave={() => setHoveredCard(null)}
-                onClick={() => setActiveCard(card.id)}
+                onClick={() => card.id === "retail" ? navigate("/shop") : setActiveCard(card.id)}
               >
                 {/* Icon */}
                 <div className="w-14 h-14 rounded-full border flex items-center justify-center mb-6 transition-colors duration-500"

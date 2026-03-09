@@ -10,13 +10,13 @@ const Navbar = () => {
         </div>
         <div className="hidden md:flex items-center gap-8">
           <a href="#origin" className="text-sm font-body tracking-wide text-cream/70 hover:text-gold transition-colors">Our Origin</a>
-          <a href="#coffee" className="text-sm font-body tracking-wide text-cream/70 hover:text-gold transition-colors">Coffee</a>
+          <a href="/shop" className="text-sm font-body tracking-wide text-cream/70 hover:text-gold transition-colors">Coffee</a>
           <a href="/story" className="text-sm font-body tracking-wide text-cream/70 hover:text-gold transition-colors">Our Story</a>
           <a href="#contact" className="text-sm font-body tracking-wide text-cream/70 hover:text-gold transition-colors">Contact</a>
         </div>
-        <button className="bg-gold text-cream px-5 py-2 rounded-sm text-sm font-body font-medium tracking-wide hover:opacity-90 transition-opacity">
+        <a href="/shop" className="bg-gold text-cream px-5 py-2 rounded-sm text-sm font-body font-medium tracking-wide hover:opacity-90 transition-opacity">
           Shop Now
-        </button>
+        </a>
       </div>
     </nav>
   );
