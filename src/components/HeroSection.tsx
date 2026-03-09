@@ -39,13 +39,14 @@ const slides = [
     description:
       "Direct-origin roasted coffee, grown at 1,600m and washed in glacial streams. Experience the soul of Nepal in every sip.",
     cta: "Shop the Origin",
+    mapOnly: false,
   },
   {
-    headline: "Grown at Altitude.",
-    subline: "1,600m above the ordinary.",
-    description:
-      "In the mineral-rich highlands of Nuwakot, where clouds meet earth, our beans absorb the essence of the Himalayas.",
-    cta: "Discover Our Beans",
+    headline: "",
+    subline: "",
+    description: "",
+    cta: "",
+    mapOnly: true,
   },
   {
     headline: "Washed in Glacial Streams.",
@@ -53,6 +54,7 @@ const slides = [
     description:
       "Every batch is washed in pristine Himalayan meltwater, delivering a crisp, clean finish unlike any other.",
     cta: "Explore the Process",
+    mapOnly: false,
   },
 ];
 
