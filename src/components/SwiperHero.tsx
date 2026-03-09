@@ -90,7 +90,7 @@ const SwiperHero = () => {
       />
 
       <div className="relative z-10 container mx-auto px-4 sm:px-6">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-16 min-h-[80vh]">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-16 min-h-[80vh] -mt-16 lg:-mt-24">
           {/* Text Content — blur-to-clear effect */}
           <div className="flex-1 max-w-xl order-2 lg:order-1">
             <AnimatePresence mode="wait">
