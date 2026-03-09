@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
+import MapCarousel from "@/components/MapCarousel";
 import OriginStory from "@/components/OriginStory";
 import ProductSection from "@/components/ProductSection";
 import Footer from "@/components/Footer";
