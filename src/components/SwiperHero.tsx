@@ -4,6 +4,7 @@ import { EffectFade, Autoplay, Pagination } from "swiper/modules";
 import { motion, AnimatePresence } from "framer-motion";
 import NepalMapSVG from "./NepalMapSVG";
 import coffeeBag1 from "@/assets/coffee-bag-1.png";
+import coffeeBag3 from "@/assets/coffee-bag-3.png";
 import coffeeCup from "@/assets/coffee-cup.png";
 import coffeeSack from "@/assets/coffee-sack.png";
 import "swiper/css";
