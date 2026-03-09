@@ -7,6 +7,7 @@ import PhaseCherry from "@/components/story/PhaseCherry";
 import PhaseGlacialWash from "@/components/story/PhaseGlacialWash";
 import PhaseRoast from "@/components/story/PhaseRoast";
 import PhaseSummit from "@/components/story/PhaseSummit";
+import ContactHub from "@/components/ContactHub";
 import Footer from "@/components/Footer";
 
 const OurStory = () => {
