@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import nepalMapImg from "@/assets/nepal-map.png";
 
 const NepalOutline = () => (
   <svg
@@ -114,9 +115,17 @@ const HeroSection = () => {
           </button>
         </div>
 
-        {/* Nepal outline side */}
+        {/* Visual side */}
         <div className="flex-1 flex items-center justify-center">
-          <NepalOutline />
+          {current === 1 ? (
+            <img
+              src={nepalMapImg}
+              alt="Nepal map outline"
+              className="w-full max-w-lg md:max-w-xl lg:max-w-2xl h-auto animate-fade-up"
+            />
+          ) : (
+            <NepalOutline />
+          )}
         </div>
       </div>
 
