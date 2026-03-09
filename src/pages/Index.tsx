@@ -8,7 +8,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <HeroSection />
+      <MapCarousel />
       <OriginStory />
       <ProductSection />
       <Footer />
