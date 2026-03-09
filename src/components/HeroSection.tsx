@@ -74,7 +74,7 @@ const HeroSection = () => {
   const slide = slides[current];
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background pt-20">
       {/* Subtle radial glow */}
       <div
         className="absolute inset-0 pointer-events-none"
