@@ -119,3 +119,14 @@
     background-color: hsl(var(--deep-mocha));
   }
 }
+
+/* Story page animations */
+@keyframes bean-rotate {
+  0%, 100% { transform: rotate(-3deg) scale(1); }
+  50% { transform: rotate(3deg) scale(1.03); }
+}
+
+@keyframes float-note {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
