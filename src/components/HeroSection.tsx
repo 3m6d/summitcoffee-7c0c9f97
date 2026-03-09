@@ -39,13 +39,14 @@ const slides = [
     description:
       "Direct-origin roasted coffee, grown at 1,600m and washed in glacial streams. Experience the soul of Nepal in every sip.",
     cta: "Shop the Origin",
+    mapOnly: false,
   },
   {
-    headline: "Grown at Altitude.",
-    subline: "1,600m above the ordinary.",
-    description:
-      "In the mineral-rich highlands of Nuwakot, where clouds meet earth, our beans absorb the essence of the Himalayas.",
-    cta: "Discover Our Beans",
+    headline: "",
+    subline: "",
+    description: "",
+    cta: "",
+    mapOnly: true,
   },
   {
     headline: "Washed in Glacial Streams.",
@@ -53,6 +54,7 @@ const slides = [
     description:
       "Every batch is washed in pristine Himalayan meltwater, delivering a crisp, clean finish unlike any other.",
     cta: "Explore the Process",
+    mapOnly: false,
   },
 ];
 
@@ -86,48 +88,50 @@ const HeroSection = () => {
       />
 
       {/* Content */}
-      <div className="relative z-10 container mx-auto px-6 flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-20">
-        {/* Text side */}
-        <div className="flex-1 text-center lg:text-left max-w-xl">
-          <h1
-            key={`h-${current}`}
-            className="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight mb-4 animate-fade-up"
-          >
-            {slide.headline}
-            <br />
-            <span className="text-gold italic font-medium text-3xl md:text-5xl lg:text-6xl">
-              {slide.subline}
-            </span>
-          </h1>
-          <p
-            key={`p-${current}`}
-            className="font-body text-base md:text-lg text-muted-foreground max-w-md mx-auto lg:mx-0 mb-8 animate-fade-up"
-            style={{ animationDelay: "0.15s" }}
-          >
-            {slide.description}
-          </p>
-          <button
-            key={`b-${current}`}
-            className="bg-accent text-accent-foreground px-8 py-4 rounded-sm font-body font-semibold text-base tracking-wide hover:opacity-90 transition-opacity animate-fade-up"
-            style={{ animationDelay: "0.3s" }}
-          >
-            {slide.cta}
-          </button>
+      {slide.mapOnly ? (
+        <div className="relative z-10 flex items-center justify-center animate-fade-up">
+          <img
+            src={nepalMapImg}
+            alt="Nepal map outline"
+            className="w-full max-w-2xl md:max-w-3xl lg:max-w-4xl h-auto"
+          />
         </div>
+      ) : (
+        <div className="relative z-10 container mx-auto px-6 flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-20">
+          {/* Text side */}
+          <div className="flex-1 text-center lg:text-left max-w-xl">
+            <h1
+              key={`h-${current}`}
+              className="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight mb-4 animate-fade-up"
+            >
+              {slide.headline}
+              <br />
+              <span className="text-gold italic font-medium text-3xl md:text-5xl lg:text-6xl">
+                {slide.subline}
+              </span>
+            </h1>
+            <p
+              key={`p-${current}`}
+              className="font-body text-base md:text-lg text-muted-foreground max-w-md mx-auto lg:mx-0 mb-8 animate-fade-up"
+              style={{ animationDelay: "0.15s" }}
+            >
+              {slide.description}
+            </p>
+            <button
+              key={`b-${current}`}
+              className="bg-accent text-accent-foreground px-8 py-4 rounded-sm font-body font-semibold text-base tracking-wide hover:opacity-90 transition-opacity animate-fade-up"
+              style={{ animationDelay: "0.3s" }}
+            >
+              {slide.cta}
+            </button>
+          </div>
 
-        {/* Visual side */}
-        <div className="flex-1 flex items-center justify-center">
-          {current === 1 ? (
-            <img
-              src={nepalMapImg}
-              alt="Nepal map outline"
-              className="w-full max-w-lg md:max-w-xl lg:max-w-2xl h-auto animate-fade-up"
-            />
-          ) : (
+          {/* Nepal outline side */}
+          <div className="flex-1 flex items-center justify-center">
             <NepalOutline />
-          )}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Carousel indicators & arrows */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-6 z-10">
