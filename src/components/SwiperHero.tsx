@@ -4,6 +4,7 @@ import { EffectFade, Autoplay, Pagination } from "swiper/modules";
 import { motion, AnimatePresence } from "framer-motion";
 import NepalMapSVG from "./NepalMapSVG";
 import coffeeBag1 from "@/assets/coffee-bag-1.png";
+import coffeeBag3 from "@/assets/coffee-bag-3.png";
 import coffeeCup from "@/assets/coffee-cup.png";
 import coffeeSack from "@/assets/coffee-sack.png";
 import "swiper/css";
@@ -22,31 +23,31 @@ interface Slide {
 
 const slides: Slide[] = [
   {
-    id: "retail",
+    id: "nuwakot",
     image: coffeeBag1,
-    title: "Bring the Summit Home",
-    subtitle: "Retail",
+    title: "Nuwakot Reserve",
+    subtitle: "Dark Roast",
     cta: "Shop Now",
     ctaLink: "/shop",
     description:
-      "Single-origin Himalayan Arabica, roasted to perfection and delivered to your door.",
+      "Dark chocolate · Walnut · Brown sugar. A bold, full-bodied roast from the terraced hills of Nuwakot.",
   },
   {
-    id: "cafe",
-    image: coffeeCup,
-    title: "Partners in Craft",
-    subtitle: "Café",
-    cta: "Partner With Us",
-    ctaLink: "/contact",
+    id: "summit",
+    image: coffeeBag3,
+    title: "Summit Dark",
+    subtitle: "Dark Roast",
+    cta: "Shop Now",
+    ctaLink: "/shop",
     description:
-      "Elevate your café menu with the world's most exclusive high-altitude coffee.",
+      "Smoked cedar · Molasses · Black cherry. Our darkest roast, grown in the shadow of Manaslu.",
   },
   {
-    id: "green",
+    id: "contact",
     image: coffeeSack,
     title: "Origin Direct",
     subtitle: "Green Bean",
-    cta: "Request Samples",
+    cta: "Contact Us",
     ctaLink: "/contact",
     description:
       "Direct-trade green beans from Nepali farmers. Glacial washed, sun-dried, export-ready.",
