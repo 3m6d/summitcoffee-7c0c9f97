@@ -1,3 +1,4 @@
+import { Facebook, Instagram } from "lucide-react";
 import summitLogo from "@/assets/summit-logo.jpg";
 
 const Footer = () => {
@@ -44,6 +45,14 @@ const Footer = () => {
             <div className="space-y-3 font-body text-sm text-muted-foreground">
               <p>info@summitnepali.coffee</p>
               <p>Kathmandu, Nepal</p>
+              <div className="flex items-center gap-4 mt-4">
+                <a href="https://www.facebook.com/summitnepalicoffee/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-gold transition-colors">
+                  <Facebook size={20} />
+                </a>
+                <a href="https://www.instagram.com/summitnepalicoffee/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-gold transition-colors">
+                  <Instagram size={20} />
+                </a>
+              </div>
             </div>
           </div>
         </div>
