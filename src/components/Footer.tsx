@@ -31,10 +31,10 @@ const Footer = () => {
           <div>
             <h4 className="font-display text-sm tracking-wider text-cream mb-4">EXPLORE</h4>
             <div className="space-y-3">
-              <a href="/#origin" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Our Origin</a>
-              <a href="/#coffee" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Coffee Collection</a>
+              <a href="/" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Home</a>
+              <a href="/shop" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Coffee Collection</a>
               <a href="/story" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Our Story</a>
-              <a href="#contact" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Contact</a>
+              <a href="/contact" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Contact</a>
             </div>
           </div>
 

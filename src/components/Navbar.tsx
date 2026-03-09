@@ -3,10 +3,10 @@ import { Menu, X } from "lucide-react";
 import summitLogo from "@/assets/summit-logo.jpg";
 
 const navLinks = [
-  { href: "/#origin", label: "Our Origin" },
+  { href: "/", label: "Home" },
   { href: "/shop", label: "Coffee" },
   { href: "/story", label: "Our Story" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ];
 
 const Navbar = () => {
