@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import nepalMapImg from "@/assets/nepal-map.png";
 
 const NepalOutline = () => (
   <svg
