@@ -200,7 +200,7 @@ const ContactHub = () => {
                 }}
                 onMouseEnter={() => setHoveredCard(card.id)}
                 onMouseLeave={() => setHoveredCard(null)}
-                onClick={() => setActiveCard(card.id)}
+                onClick={() => card.id === "retail" ? navigate("/shop") : setActiveCard(card.id)}
               >
                 {/* Icon */}
                 <div className="w-14 h-14 rounded-full border flex items-center justify-center mb-6 transition-colors duration-500"
