@@ -6,6 +6,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import OurStory from "./pages/OurStory";
+import Shop from "./pages/Shop";
+import ProductDetail from "./pages/ProductDetail";
 
 const queryClient = new QueryClient();
 
