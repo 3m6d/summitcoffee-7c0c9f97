@@ -177,9 +177,17 @@ const ContactHub = () => {
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4">
             Three Paths to the <span className="italic text-accent">Summit.</span>
           </h2>
-          <p className="font-body text-muted-foreground max-w-xl mx-auto">
+          <p className="font-body text-muted-foreground max-w-xl mx-auto mb-6">
             Whether you brew at home, run a café, or source green beans—we have a path for you.
           </p>
+          <div className="flex items-center justify-center gap-5">
+            <a href="https://www.facebook.com/summitnepalicoffee/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors">
+              <Facebook size={22} />
+            </a>
+            <a href="https://www.instagram.com/summitnepalicoffee/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors">
+              <Instagram size={22} />
+            </a>
+          </div>
         </div>
 
         {/* Three cards */}
