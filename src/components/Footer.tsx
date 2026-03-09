@@ -1,3 +1,4 @@
+import { Facebook, Instagram } from "lucide-react";
 import summitLogo from "@/assets/summit-logo.jpg";
 
 const Footer = () => {
