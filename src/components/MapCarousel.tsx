@@ -194,7 +194,7 @@ const MapCarousel = () => {
               <p className="font-body text-xs tracking-[0.3em] uppercase text-muted-foreground mb-1">
                 Origin District
               </p>
-              <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground leading-tight">
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight">
                 {product.region}
               </h2>
             </div>
