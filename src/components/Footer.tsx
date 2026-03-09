@@ -2,8 +2,16 @@ import summitLogo from "@/assets/summit-logo.jpg";
 
 const Footer = () => {
   return (
-    <footer id="contact" className="bg-espresso border-t border-border py-16">
+    <footer className="border-t py-16" style={{ backgroundColor: "#1A0F0A", borderColor: "hsl(var(--border))" }}>
       <div className="container mx-auto px-6">
+        {/* Sophisticated callout */}
+        <div className="text-center mb-16">
+          <p className="font-display text-xl md:text-2xl italic text-foreground/60 max-w-2xl mx-auto leading-relaxed">
+            "Not just a supplier, but a neighbor. Based in Kathmandu, serving the world.
+            <span className="text-accent"> Let's bring the Himalayas to your cup.</span>"
+          </p>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Brand */}
           <div>
@@ -23,35 +31,29 @@ const Footer = () => {
           <div>
             <h4 className="font-display text-sm tracking-wider text-cream mb-4">EXPLORE</h4>
             <div className="space-y-3">
-              {["Our Origin", "Coffee Collection", "Our Story", "Wholesale"].map((link) => (
-                <a key={link} href="#" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">
-                  {link}
-                </a>
-              ))}
+              <a href="/#origin" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Our Origin</a>
+              <a href="/#coffee" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Coffee Collection</a>
+              <a href="/story" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Our Story</a>
+              <a href="#contact" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Contact</a>
             </div>
           </div>
 
-          {/* Contact + Nepal Map */}
-          <div className="relative">
+          {/* Contact */}
+          <div>
             <h4 className="font-display text-sm tracking-wider text-cream mb-4">CONTACT</h4>
             <div className="space-y-3 font-body text-sm text-muted-foreground">
               <p>info@summitnepali.coffee</p>
               <p>Kathmandu, Nepal</p>
             </div>
-
-            {/* Nepal silhouette */}
-            <svg viewBox="0 0 200 240" className="absolute -right-4 -bottom-4 w-32 opacity-[0.06]" fill="currentColor">
-              <path d="M40 70 L55 60 L70 50 L90 42 L110 35 L130 30 L150 35 L165 50 L172 70 L168 90 L158 110 L148 130 L145 150 L150 170 L158 185 L152 198 L140 208 L120 215 L100 218 L80 213 L60 203 L48 188 L40 170 L36 150 L34 125 L35 100 Z" />
-            </svg>
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="mt-16 pt-8 border-t flex flex-col md:flex-row items-center justify-between gap-4" style={{ borderColor: "hsl(var(--border))" }}>
           <p className="font-body text-xs text-muted-foreground">
             © 2026 Summit Nepali Coffee. All rights reserved.
           </p>
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 border border-gold/30 rounded-full flex items-center justify-center">
+            <div className="w-6 h-6 border rounded-full flex items-center justify-center" style={{ borderColor: "hsl(var(--gold) / 0.3)" }}>
               <span className="text-[8px] text-gold font-bold">🇳🇵</span>
             </div>
             <span className="font-body text-xs text-muted-foreground tracking-wider">MADE IN NEPAL</span>
