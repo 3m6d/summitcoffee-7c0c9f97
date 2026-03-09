@@ -10,7 +10,7 @@ const Navbar = () => {
         </div>
         <div className="hidden md:flex items-center gap-8">
           <a href="#origin" className="text-sm font-body tracking-wide text-cream/70 hover:text-gold transition-colors">Our Origin</a>
-          <a href="#coffee" className="text-sm font-body tracking-wide text-cream/70 hover:text-gold transition-colors">Coffee</a>
+          <a href="/shop" className="text-sm font-body tracking-wide text-cream/70 hover:text-gold transition-colors">Coffee</a>
           <a href="/story" className="text-sm font-body tracking-wide text-cream/70 hover:text-gold transition-colors">Our Story</a>
           <a href="#contact" className="text-sm font-body tracking-wide text-cream/70 hover:text-gold transition-colors">Contact</a>
         </div>
