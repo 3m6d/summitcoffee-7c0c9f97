@@ -103,16 +103,16 @@ const ProductDetail = () => {
               <h1 className="font-display text-4xl md:text-5xl font-bold text-foreground leading-tight mb-2">
                 {product.name}
               </h1>
-              <div className="flex items-center gap-4 mb-6">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-4 mb-6">
                 <div className="flex items-center gap-1.5">
                   <svg width="14" height="14" viewBox="0 0 12 12" fill="none" className="text-accent">
                     <path d="M6 1L11 11H1L6 1Z" stroke="currentColor" strokeWidth="1.2" />
                   </svg>
                   <span className="font-body text-sm text-accent font-medium">{product.altitude}</span>
                 </div>
-                <span className="text-muted-foreground/30">·</span>
+                <span className="text-muted-foreground/30 hidden sm:inline">·</span>
                 <span className="font-body text-sm text-muted-foreground">{product.variety}</span>
-                <span className="text-muted-foreground/30">·</span>
+                <span className="text-muted-foreground/30 hidden sm:inline">·</span>
                 <span className="font-body text-sm text-muted-foreground">{product.process}</span>
               </div>
 
@@ -121,7 +121,7 @@ const ProductDetail = () => {
               {/* Roast selector */}
               <div className="mb-6">
                 <p className="font-body text-xs tracking-[0.2em] uppercase text-muted-foreground mb-3">Choose Your Peak</p>
-                <div className="flex gap-3">
+                <div className="flex flex-wrap gap-2 sm:gap-3">
                   {roastOptions.map((r) => (
                     <button
                       key={r.level}

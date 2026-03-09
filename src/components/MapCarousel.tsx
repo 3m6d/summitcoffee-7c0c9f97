@@ -173,11 +173,11 @@ const MapCarousel = () => {
       </div>
 
       {/* Product card */}
-      <div className="relative z-10 container mx-auto px-6 flex items-center justify-end min-h-[80vh]">
+      <div className="relative z-10 container mx-auto px-4 sm:px-6 flex items-end sm:items-center justify-center lg:justify-end min-h-[80vh] pb-20 sm:pb-0">
         <AnimatePresence mode="wait">
           <motion.div
             key={current}
-            className="w-full max-w-md rounded-2xl border p-8 flex flex-col gap-6"
+            className="w-full max-w-sm sm:max-w-md rounded-2xl border p-5 sm:p-8 flex flex-col gap-4 sm:gap-6"
             style={{
               background: "hsl(27 42% 92% / 0.06)",
               backdropFilter: "blur(24px)",
@@ -194,13 +194,13 @@ const MapCarousel = () => {
               <p className="font-body text-xs tracking-[0.3em] uppercase text-muted-foreground mb-1">
                 Origin District
               </p>
-              <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground leading-tight">
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight">
                 {product.region}
               </h2>
             </div>
 
             {/* Product image */}
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-4 sm:gap-6">
               <motion.img
                 src={product.image}
                 alt={product.name}
