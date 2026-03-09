@@ -23,7 +23,7 @@ const cards: ContactCard[] = [
     icon: Coffee,
     title: "The Home Enthusiast",
     copy: "Questions about your brew? Whether you're a pour-over pro or an espresso beginner, we're here to help you hit the peak.",
-    action: "Chat with a Roaster",
+    action: "Shop Now",
     hoverBg: "#1A0F0A",
     hoverText: "hsl(var(--foreground))",
     accentColor: "hsl(var(--accent))",
