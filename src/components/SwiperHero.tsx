@@ -3,9 +3,9 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectFade, Autoplay, Pagination } from "swiper/modules";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import NepalMapSVG from "./NepalMapSVG";
 import coffeeBag1 from "@/assets/coffee-bag-1.png";
 import coffeeSack from "@/assets/coffee-sack.png";
+import nepalMapImg from "@/assets/nepal-map-outline.png";
 import heroMountains from "@/assets/hero-mountains.jpg";
 import "swiper/css";
 import "swiper/css/effect-fade";
@@ -82,19 +82,18 @@ const SwiperHero = () => {
 
       {/* Nepal Map Silhouette — subtle behind content */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <motion.div
+        <motion.img
+          src={nepalMapImg}
+          alt=""
+          className="w-[60vw] max-w-3xl h-auto"
           animate={{
             filter: mapGlow
-              ? "drop-shadow(0 0 80px hsl(30 40% 92% / 0.2))"
-              : "drop-shadow(0 0 0px transparent)",
+              ? "invert(1) brightness(0.6) sepia(1) hue-rotate(-10deg) saturate(0.5) drop-shadow(0 0 80px hsl(30 40% 92% / 0.2))"
+              : "invert(1) brightness(0.6) sepia(1) hue-rotate(-10deg) saturate(0.5) drop-shadow(0 0 0px transparent)",
           }}
           transition={{ duration: 1.2, ease: "easeInOut" }}
-        >
-          <NepalMapSVG
-            className="w-[60vw] max-w-3xl h-auto opacity-[0.06]"
-            drawAnimation={false}
-          />
-        </motion.div>
+          style={{ opacity: 0.06 }}
+        />
       </div>
 
       {/* Ambient mountain mist */}
@@ -236,10 +235,49 @@ const SwiperHero = () => {
                 </motion.div>
               )}
 
-              {/* Slide 3: The Source */}
+              {/* Slide 3: Our Story */}
               {activeIndex === 2 && (
                 <motion.div
                   key="slide-2"
+                  variants={containerVariants}
+                  initial="initial"
+                  animate="animate"
+                  exit="exit"
+                >
+                  <motion.p
+                    variants={itemVariants}
+                    className="font-body text-xs tracking-[0.4em] uppercase text-muted-foreground mb-4"
+                  >
+                    The Journey
+                  </motion.p>
+                  <motion.h1
+                    variants={itemVariants}
+                    className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-foreground leading-tight mb-6"
+                  >
+                    From Summit to Cup.
+                  </motion.h1>
+                  <motion.p
+                    variants={itemVariants}
+                    className="font-body text-base sm:text-lg text-muted-foreground leading-relaxed mb-8 max-w-md"
+                  >
+                    Discover how our beans travel from the high-altitude farms
+                    of Nepal through glacial washes and artisan roasting to
+                    create something extraordinary.
+                  </motion.p>
+                  <motion.button
+                    variants={itemVariants}
+                    onClick={() => navigate("/story")}
+                    className="hero-ghost-btn"
+                  >
+                    <span>DISCOVER OUR STORY</span>
+                  </motion.button>
+                </motion.div>
+              )}
+
+              {/* Slide 4: The Source / Wholesale */}
+              {activeIndex === 3 && (
+                <motion.div
+                  key="slide-3"
                   variants={containerVariants}
                   initial="initial"
                   animate="animate"
@@ -315,7 +353,10 @@ const SwiperHero = () => {
 
               {/* Slide 2: Coffee Bags trio */}
               <SwiperSlide>
-                <div className="flex items-center justify-center h-[50vh] sm:h-[60vh]">
+                <div
+                  className="flex items-center justify-center h-[50vh] sm:h-[60vh] cursor-pointer"
+                  onClick={() => navigate("/shop")}
+                >
                   <motion.img
                     src={coffeeBag1}
                     alt="Himalayan Arabica roast selection"
@@ -330,7 +371,27 @@ const SwiperHero = () => {
                 </div>
               </SwiperSlide>
 
-              {/* Slide 3: Burlap Sack */}
+              {/* Slide 3: Nepal Map — Our Story */}
+              <SwiperSlide>
+                <div
+                  className="flex items-center justify-center h-[50vh] sm:h-[60vh] cursor-pointer"
+                  onClick={() => navigate("/story")}
+                >
+                  <motion.img
+                    src={nepalMapImg}
+                    alt="Nepal – origin of Summit Coffee"
+                    className="max-h-[55%] w-auto object-contain"
+                    initial={{ scale: 0.9, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                    style={{
+                      filter: "invert(1) brightness(0.7) sepia(1) hue-rotate(-10deg) saturate(0.6) drop-shadow(0 20px 40px hsl(28 35% 48% / 0.3))",
+                    }}
+                  />
+                </div>
+              </SwiperSlide>
+
+              {/* Slide 4: Burlap Sack — Wholesale */}
               <SwiperSlide>
                 <div
                   className="flex items-center justify-center h-[50vh] sm:h-[60vh] cursor-pointer"
@@ -356,7 +417,7 @@ const SwiperHero = () => {
 
       {/* Slide indicators */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-3">
-        {[0, 1, 2].map((i) => (
+        {[0, 1, 2, 3].map((i) => (
           <button
             key={i}
             onClick={() => goToSlide(i)}
