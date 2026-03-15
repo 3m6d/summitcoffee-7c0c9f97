@@ -13,7 +13,6 @@ const Index = () => {
       {/* Content layers */}
       <div className="relative z-10">
         <SwiperHero />
-        <ArabicaSection />
         <ProductSection />
         <Footer />
       </div>
