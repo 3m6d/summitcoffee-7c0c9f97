@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import NepalMapSVG from "./NepalMapSVG";
 import coffeeBag1 from "@/assets/coffee-bag-1.png";
 import coffeeSack from "@/assets/coffee-sack.png";
+import nepalMapImg from "@/assets/nepal-map-outline.png";
 import heroMountains from "@/assets/hero-mountains.jpg";
 import "swiper/css";
 import "swiper/css/effect-fade";
