@@ -1,6 +1,5 @@
 import Navbar from "@/components/Navbar";
 import SwiperHero from "@/components/SwiperHero";
-import ArabicaSection from "@/components/ArabicaSection";
 import CoffeeFillMap from "@/components/CoffeeFillMap";
 import ProductSection from "@/components/ProductSection";
 import Footer from "@/components/Footer";
