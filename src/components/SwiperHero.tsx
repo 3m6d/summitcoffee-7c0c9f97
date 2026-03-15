@@ -6,10 +6,11 @@ import { useNavigate } from "react-router-dom";
 import NepalMapSVG from "./NepalMapSVG";
 import coffeeBag1 from "@/assets/coffee-bag-1.png";
 import coffeeSack from "@/assets/coffee-sack.png";
-import arabicaBeans from "@/assets/arabica-beans.jpg";
+import heroMountains from "@/assets/hero-mountains.jpg";
 import "swiper/css";
 import "swiper/css/effect-fade";
 import "swiper/css/pagination";
+import type SwiperType from "swiper";
 
 type RoastLevel = "light" | "medium" | "dark";
 
@@ -21,15 +22,10 @@ const roastColors: Record<RoastLevel, { bg: string; accent: string; label: strin
 
 const SwiperHero = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [mapDrawn, setMapDrawn] = useState(false);
   const [selectedRoast, setSelectedRoast] = useState<RoastLevel>("medium");
   const [mapGlow, setMapGlow] = useState(false);
+  const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
   const navigate = useNavigate();
-
-  useEffect(() => {
-    const timer = setTimeout(() => setMapDrawn(true), 4500);
-    return () => clearTimeout(timer);
-  }, []);
 
   // Pulse map glow on slide change
   useEffect(() => {
@@ -37,15 +33,6 @@ const SwiperHero = () => {
     const timer = setTimeout(() => setMapGlow(false), 1200);
     return () => clearTimeout(timer);
   }, [activeIndex]);
-
-  const handleSlideAction = useCallback(
-    (index: number) => {
-      if (index === 0) navigate("/shop");
-      else if (index === 1) navigate("/shop");
-      else if (index === 2) navigate("/contact");
-    },
-    [navigate]
-  );
 
   const containerVariants = {
     initial: {},
@@ -59,36 +46,65 @@ const SwiperHero = () => {
     exit: { opacity: 0, filter: "blur(10px)", y: -16, transition: { duration: 0.3 } },
   };
 
+  const goToSlide = useCallback((index: number) => {
+    if (swiperInstance) {
+      swiperInstance.slideToLoop(index);
+    }
+  }, [swiperInstance]);
+
   return (
     <section
-      className="relative min-h-screen flex items-center overflow-hidden pt-20"
+      className="relative min-h-screen overflow-hidden"
       style={{ backgroundColor: "#1A0F0A" }}
     >
-      {/* Nepal Map Background — fixed anchor with glow pulse */}
+      {/* Mountain Background */}
+      <div className="absolute inset-0">
+        <img
+          src={heroMountains}
+          alt=""
+          className="w-full h-full object-cover"
+          style={{ opacity: 0.35 }}
+        />
+        {/* Dark overlay gradient */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "linear-gradient(to top, #1A0F0A 0%, #1A0F0A 10%, transparent 50%, #1A0F0A 100%)",
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "linear-gradient(to right, #1A0F0A 0%, transparent 40%, transparent 60%, #1A0F0A 100%)",
+          }}
+        />
+      </div>
+
+      {/* Nepal Map Silhouette — subtle behind content */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         <motion.div
           animate={{
             filter: mapGlow
-              ? "drop-shadow(0 0 60px hsl(30 40% 92% / 0.25))"
+              ? "drop-shadow(0 0 80px hsl(30 40% 92% / 0.2))"
               : "drop-shadow(0 0 0px transparent)",
           }}
           transition={{ duration: 1.2, ease: "easeInOut" }}
         >
           <NepalMapSVG
-            className="w-[80vw] max-w-4xl h-auto opacity-100"
-            drawAnimation={!mapDrawn}
+            className="w-[60vw] max-w-3xl h-auto opacity-[0.06]"
+            drawAnimation={false}
           />
         </motion.div>
       </div>
 
-      {/* Ambient glow */}
+      {/* Ambient mountain mist */}
       <motion.div
         className="absolute inset-0 pointer-events-none"
-        animate={{ opacity: [0.3, 0.6, 0.3] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        animate={{ opacity: [0.2, 0.4, 0.2] }}
+        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         style={{
           background:
-            "radial-gradient(ellipse 50% 40% at 50% 50%, hsl(28 35% 48% / 0.06) 0%, transparent 70%)",
+            "radial-gradient(ellipse 60% 40% at 50% 60%, hsl(200 20% 80% / 0.04) 0%, transparent 70%)",
         }}
       />
 
@@ -108,9 +124,10 @@ const SwiperHero = () => {
         )}
       </AnimatePresence>
 
-      <div className="relative z-10 container mx-auto px-4 sm:px-6">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-16 min-h-[80vh]">
-          {/* Text Content — staggered fade-in */}
+      {/* Main Content */}
+      <div className="relative z-10 container mx-auto px-4 sm:px-6 min-h-screen flex items-center pt-20 pb-16">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-16 w-full">
+          {/* Text Content */}
           <div className="flex-1 max-w-xl order-2 lg:order-1">
             <AnimatePresence mode="wait">
               {/* Slide 1: Retail Peak */}
@@ -146,7 +163,7 @@ const SwiperHero = () => {
                     onClick={() => navigate("/shop")}
                     className="hero-ghost-btn"
                   >
-                    SHOP THE COLLECTION
+                    <span>SHOP THE COLLECTION</span>
                   </motion.button>
                 </motion.div>
               )}
@@ -214,7 +231,7 @@ const SwiperHero = () => {
                     onClick={() => navigate("/shop")}
                     className="hero-ghost-btn"
                   >
-                    EXPLORE ROASTS
+                    <span>EXPLORE ROASTS</span>
                   </motion.button>
                 </motion.div>
               )}
@@ -242,11 +259,9 @@ const SwiperHero = () => {
                   </motion.h1>
                   <motion.div
                     variants={itemVariants}
-                    className="rounded-sm p-4 mb-8 max-w-md"
+                    className="rounded-sm p-4 mb-8 max-w-md border border-border/30"
                     style={{
-                      background:
-                        "linear-gradient(135deg, hsl(24 20% 12% / 0.8), hsl(30 15% 10% / 0.6))",
-                      border: "1px solid hsl(30 15% 20% / 0.4)",
+                      background: "hsl(var(--deep-mocha) / 0.8)",
                     }}
                   >
                     <p className="font-body text-base sm:text-lg text-muted-foreground leading-relaxed">
@@ -260,7 +275,7 @@ const SwiperHero = () => {
                     onClick={() => navigate("/contact")}
                     className="hero-ghost-btn"
                   >
-                    CONTACT FOR WHOLESALE
+                    <span>CONTACT FOR WHOLESALE</span>
                   </motion.button>
                 </motion.div>
               )}
@@ -273,12 +288,8 @@ const SwiperHero = () => {
               modules={[EffectFade, Autoplay, Pagination]}
               effect="fade"
               autoplay={{ delay: 7000, disableOnInteraction: false }}
-              pagination={{
-                clickable: true,
-                bulletClass: "swiper-bullet-custom",
-                bulletActiveClass: "swiper-bullet-active-custom",
-              }}
               loop
+              onSwiper={setSwiperInstance}
               onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
               className="swiper-hero"
             >
@@ -296,39 +307,26 @@ const SwiperHero = () => {
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
                     style={{
-                      filter:
-                        "drop-shadow(0 20px 40px hsl(28 35% 48% / 0.3))",
+                      filter: "drop-shadow(0 20px 40px hsl(28 35% 48% / 0.3))",
                     }}
                   />
                 </div>
               </SwiperSlide>
 
-              {/* Slide 2: Arabica Beans */}
+              {/* Slide 2: Coffee Bags trio */}
               <SwiperSlide>
                 <div className="flex items-center justify-center h-[50vh] sm:h-[60vh]">
-                  <div className="relative">
-                    {/* Bean animation — color shift */}
-                    <motion.div
-                      className="absolute inset-0 rounded-full pointer-events-none"
-                      animate={{
-                        background: `radial-gradient(circle at 50% 50%, ${roastColors[selectedRoast].accent}30, transparent 70%)`,
-                      }}
-                      transition={{ duration: 0.8 }}
-                    />
-                    <motion.img
-                      src={arabicaBeans}
-                      alt="Himalayan Arabica coffee beans – three roast levels"
-                      className="max-h-[55%] w-auto object-contain rounded-lg"
-                      style={{
-                        maxHeight: "55vh",
-                        filter:
-                          "drop-shadow(0 20px 40px hsl(28 35% 48% / 0.25))",
-                      }}
-                      initial={{ scale: 0.9, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      transition={{ duration: 0.8, ease: "easeOut" }}
-                    />
-                  </div>
+                  <motion.img
+                    src={coffeeBag1}
+                    alt="Himalayan Arabica roast selection"
+                    className="max-h-[65%] w-auto object-contain"
+                    initial={{ scale: 0.9, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                    style={{
+                      filter: `drop-shadow(0 20px 50px ${roastColors[selectedRoast].accent}40)`,
+                    }}
+                  />
                 </div>
               </SwiperSlide>
 
@@ -346,8 +344,7 @@ const SwiperHero = () => {
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
                     style={{
-                      filter:
-                        "drop-shadow(0 20px 40px hsl(24 20% 30% / 0.3))",
+                      filter: "drop-shadow(0 20px 40px hsl(24 20% 30% / 0.3))",
                     }}
                   />
                 </div>
@@ -362,6 +359,7 @@ const SwiperHero = () => {
         {[0, 1, 2].map((i) => (
           <button
             key={i}
+            onClick={() => goToSlide(i)}
             className={`h-2 rounded-full transition-all duration-500 ${
               i === activeIndex
                 ? "w-8 bg-accent"
