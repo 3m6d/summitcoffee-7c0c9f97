@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import NepalMapSVG from "./NepalMapSVG";
+import nepalMap from "@/assets/nepal-map-outline.png";
 
 const CoffeeFillMap = () => {
   const [fillProgress, setFillProgress] = useState(0);
@@ -18,10 +18,15 @@ const CoffeeFillMap = () => {
 
   return (
     <div className="fixed inset-0 z-0 flex items-center justify-center pointer-events-none">
-      <NepalMapSVG
+      <img
+        src={nepalMap}
+        alt=""
         className="w-[70vw] max-w-3xl h-auto"
-        fillProgress={fillProgress}
-        drawAnimation={false}
+        style={{
+          opacity: 0.04 + fillProgress * 0.06,
+          filter: `invert(1) brightness(0.6) sepia(1) hue-rotate(-10deg) saturate(0.5)`,
+          transition: "opacity 0.3s ease-out",
+        }}
       />
     </div>
   );
