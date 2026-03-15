@@ -3,7 +3,6 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectFade, Autoplay, Pagination } from "swiper/modules";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import NepalMapSVG from "./NepalMapSVG";
 import coffeeBag1 from "@/assets/coffee-bag-1.png";
 import coffeeSack from "@/assets/coffee-sack.png";
 import nepalMapImg from "@/assets/nepal-map-outline.png";
