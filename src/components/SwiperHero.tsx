@@ -83,19 +83,18 @@ const SwiperHero = () => {
 
       {/* Nepal Map Silhouette — subtle behind content */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <motion.div
+        <motion.img
+          src={nepalMapImg}
+          alt=""
+          className="w-[60vw] max-w-3xl h-auto"
           animate={{
             filter: mapGlow
-              ? "drop-shadow(0 0 80px hsl(30 40% 92% / 0.2))"
-              : "drop-shadow(0 0 0px transparent)",
+              ? "invert(1) brightness(0.6) sepia(1) hue-rotate(-10deg) saturate(0.5) drop-shadow(0 0 80px hsl(30 40% 92% / 0.2))"
+              : "invert(1) brightness(0.6) sepia(1) hue-rotate(-10deg) saturate(0.5) drop-shadow(0 0 0px transparent)",
           }}
           transition={{ duration: 1.2, ease: "easeInOut" }}
-        >
-          <NepalMapSVG
-            className="w-[60vw] max-w-3xl h-auto opacity-[0.06]"
-            drawAnimation={false}
-          />
-        </motion.div>
+          style={{ opacity: 0.06 }}
+        />
       </div>
 
       {/* Ambient mountain mist */}
