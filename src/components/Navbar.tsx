@@ -30,9 +30,9 @@ const Navbar = () => {
         </div>
 
         <div className="hidden md:flex items-center gap-3">
-          <a href="/shop" className="text-sm font-body tracking-wide text-cream/70 hover:text-accent transition-colors">
-            Bring the Summit Home
-          </a>
+          
+
+          
           <span className="text-cream/20">|</span>
           <a
 
