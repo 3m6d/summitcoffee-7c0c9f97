@@ -33,7 +33,7 @@ const Navbar = () => {
           
 
           
-          <span className="text-cream/20">|</span>
+          
           <a
 
             className="bg-accent text-accent-foreground px-5 py-2.5 rounded-sm text-sm font-body font-semibold tracking-wide hover:opacity-90 transition-opacity border border-accent/30"
