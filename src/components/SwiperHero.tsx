@@ -3,8 +3,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectFade, Autoplay, Pagination } from "swiper/modules";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import coffeeBag1 from "@/assets/coffee-bag-1.png";
-import coffeeSack from "@/assets/coffee-sack.png";
+import summitProduct from "@/assets/summit-product.png";
 import nepalMapImg from "@/assets/nepal-map-outline.png";
 import heroMountains from "@/assets/hero-mountains.jpg";
 import "swiper/css";
@@ -331,16 +330,16 @@ const SwiperHero = () => {
               onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
               className="swiper-hero"
             >
-              {/* Slide 1: Coffee Bag */}
+              {/* Slide 1: Product */}
               <SwiperSlide>
                 <div
-                  className="flex items-center justify-center h-[50vh] sm:h-[60vh] cursor-pointer"
+                  className="flex items-center justify-center h-[50vh] sm:h-[60vh] cursor-pointer p-8"
                   onClick={() => navigate("/shop")}
                 >
                   <motion.img
-                    src={coffeeBag1}
-                    alt="Summit Nepali Coffee bag – premium dark roast"
-                    className="max-h-[70%] w-auto object-contain"
+                    src={summitProduct}
+                    alt="Summit Nepali Coffee – 100% Arabica Organic"
+                    className="max-h-[80%] w-auto object-contain"
                     initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
@@ -351,16 +350,16 @@ const SwiperHero = () => {
                 </div>
               </SwiperSlide>
 
-              {/* Slide 2: Coffee Bags trio */}
+              {/* Slide 2: Product with roast tint */}
               <SwiperSlide>
                 <div
-                  className="flex items-center justify-center h-[50vh] sm:h-[60vh] cursor-pointer"
+                  className="flex items-center justify-center h-[50vh] sm:h-[60vh] cursor-pointer p-8"
                   onClick={() => navigate("/shop")}
                 >
                   <motion.img
-                    src={coffeeBag1}
-                    alt="Himalayan Arabica roast selection"
-                    className="max-h-[65%] w-auto object-contain"
+                    src={summitProduct}
+                    alt="Summit Nepali Coffee – Himalayan Arabica roast selection"
+                    className="max-h-[80%] w-auto object-contain"
                     initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
@@ -374,7 +373,7 @@ const SwiperHero = () => {
               {/* Slide 3: Nepal Map — Our Story */}
               <SwiperSlide>
                 <div
-                  className="flex items-center justify-center h-[50vh] sm:h-[60vh] cursor-pointer"
+                  className="flex items-center justify-center h-[50vh] sm:h-[60vh] cursor-pointer p-8"
                   onClick={() => navigate("/story")}
                 >
                   <motion.img
@@ -391,16 +390,16 @@ const SwiperHero = () => {
                 </div>
               </SwiperSlide>
 
-              {/* Slide 4: Burlap Sack — Wholesale */}
+              {/* Slide 4: Wholesale — Product */}
               <SwiperSlide>
                 <div
-                  className="flex items-center justify-center h-[50vh] sm:h-[60vh] cursor-pointer"
+                  className="flex items-center justify-center h-[50vh] sm:h-[60vh] cursor-pointer p-8"
                   onClick={() => navigate("/contact")}
                 >
                   <motion.img
-                    src={coffeeSack}
-                    alt="Summit Coffee burlap sack – green bean wholesale"
-                    className="max-h-[70%] w-auto object-contain"
+                    src={summitProduct}
+                    alt="Summit Coffee – green bean wholesale"
+                    className="max-h-[80%] w-auto object-contain"
                     initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
