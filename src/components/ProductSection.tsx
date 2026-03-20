@@ -3,9 +3,9 @@ import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import summitProduct from "@/assets/summit-product.png";
 
 const products = [
-  { name: "Nuwakot Reserve", price: "$24", image: coffeeBag1 },
-  { name: "Himalayan Morning", price: "$22", image: coffeeBag2 },
-  { name: "Summit Dark", price: "$26", image: coffeeBag3 },
+  { name: "Nuwakot Reserve", price: "$24", image: summitProduct },
+  { name: "Himalayan Morning", price: "$22", image: summitProduct },
+  { name: "Summit Dark", price: "$26", image: summitProduct },
 ];
 
 const ProductSection = () => {
