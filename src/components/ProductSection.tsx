@@ -1,13 +1,11 @@
 import ProductCard from "./ProductCard";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
-import coffeeBag1 from "@/assets/coffee-bag-1.png";
-import coffeeBag2 from "@/assets/coffee-bag-2.png";
-import coffeeBag3 from "@/assets/coffee-bag-3.png";
+import summitProduct from "@/assets/summit-product.png";
 
 const products = [
-  { name: "Nuwakot Reserve", price: "$24", image: coffeeBag1 },
-  { name: "Himalayan Morning", price: "$22", image: coffeeBag2 },
-  { name: "Summit Dark", price: "$26", image: coffeeBag3 },
+  { name: "Nuwakot Reserve", price: "$24", image: summitProduct },
+  { name: "Himalayan Morning", price: "$22", image: summitProduct },
+  { name: "Summit Dark", price: "$26", image: summitProduct },
 ];
 
 const ProductSection = () => {
