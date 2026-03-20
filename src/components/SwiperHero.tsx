@@ -320,7 +320,7 @@ const SwiperHero = () => {
           </div>
 
           {/* Swiper Carousel — Product Images */}
-          <div className="flex-1 max-w-md w-full order-1 lg:order-2">
+          <div className="flex-1 max-w-sm w-full order-1 lg:order-2 overflow-hidden">
             <Swiper
               modules={[EffectFade, Autoplay, Pagination]}
               effect="fade"

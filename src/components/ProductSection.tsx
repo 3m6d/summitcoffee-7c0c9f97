@@ -1,8 +1,6 @@
 import ProductCard from "./ProductCard";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
-import coffeeBag1 from "@/assets/coffee-bag-1.png";
-import coffeeBag2 from "@/assets/coffee-bag-2.png";
-import coffeeBag3 from "@/assets/coffee-bag-3.png";
+import summitProduct from "@/assets/summit-product.png";
 
 const products = [
   { name: "Nuwakot Reserve", price: "$24", image: coffeeBag1 },
