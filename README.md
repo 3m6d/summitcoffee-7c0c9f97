@@ -68,4 +68,4 @@ npm run dev:api    # PHP API on http://127.0.0.1:8000 (needs PHP 8.1+ and MySQL)
 
 For the API locally, create a MySQL database, import `public/api/schema.sql`, and copy `public/api/config.example.php` to `public/api/config.php` (git-ignored).
 
-> **Lovable:** the PHP backend runs on Hostinger only. If you publish from Lovable's own hosting, pages will work but orders, contact forms and `/admin` will not.
+> **Hosting:** the PHP backend needs PHP + MySQL (Hostinger). On a static-only host, pages will work but orders, contact forms and `/admin` will not.
