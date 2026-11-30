@@ -1,6 +1,4 @@
-import coffeeBag1 from "@/assets/coffee-bag-1.png";
-import coffeeBag2 from "@/assets/coffee-bag-2.png";
-import coffeeBag3 from "@/assets/coffee-bag-3.png";
+import summitBag from "@/assets/summit-bag-1kg.webp";
 
 export type RoastLevel = "light" | "medium" | "dark";
 
@@ -52,7 +50,7 @@ export const products: Product[] = [
     altitude: "1,200 masl",
     altitudeMeters: 1200,
     defaultRoast: "medium",
-    image: coffeeBag2,
+    image: summitBag,
     tastingNotes: {
       light: "Honey · Citrus · Black tea",
       medium: "Caramel · Milk chocolate · Almond",
@@ -69,7 +67,7 @@ export const products: Product[] = [
     altitude: "1,400 masl",
     altitudeMeters: 1400,
     defaultRoast: "medium",
-    image: coffeeBag1,
+    image: summitBag,
     tastingNotes: {
       light: "Stone fruit · Floral · Honey",
       medium: "Toffee · Orange peel · Cocoa",
@@ -86,7 +84,7 @@ export const products: Product[] = [
     altitude: "up to 1,600 masl",
     altitudeMeters: 1600,
     defaultRoast: "light",
-    image: coffeeBag3,
+    image: summitBag,
     tastingNotes: {
       light: "Jasmine · Bergamot · Lemon zest",
       medium: "Red apple · Caramel · Hazelnut",
