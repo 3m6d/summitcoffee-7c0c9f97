@@ -1,4 +1,5 @@
 import { Facebook, Instagram } from "lucide-react";
+import { Link } from "react-router-dom";
 import summitLogo from "@/assets/summit-logo.jpg";
 
 const Footer = () => {
@@ -32,10 +33,10 @@ const Footer = () => {
           <div>
             <h4 className="font-display text-sm tracking-wider text-cream mb-4">EXPLORE</h4>
             <div className="space-y-3">
-              <a href="/" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Home</a>
-              <a href="/shop" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Coffee Collection</a>
-              <a href="/story" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Our Story</a>
-              <a href="/contact" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Contact</a>
+              <Link to="/" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Home</Link>
+              <Link to="/shop" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Coffee Collection</Link>
+              <Link to="/story" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Our Story</Link>
+              <Link to="/contact" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Contact</Link>
             </div>
           </div>
 

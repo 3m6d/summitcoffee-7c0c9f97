@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import SwiperHero from "@/components/SwiperHero";
 import CoffeeFillMap from "@/components/CoffeeFillMap";
+import OurJourneyBanner from "@/components/OurJourneyBanner";
 import ProductSection from "@/components/ProductSection";
 import Footer from "@/components/Footer";
 
@@ -11,11 +12,12 @@ const Index = () => {
       {/* Fixed coffee-fill map background */}
       <CoffeeFillMap />
       {/* Content layers */}
-      <div className="relative z-10">
+      <main className="relative z-10 flex flex-col">
         <SwiperHero />
+        <OurJourneyBanner />
         <ProductSection />
         <Footer />
-      </div>
+      </main>
     </div>
   );
 };

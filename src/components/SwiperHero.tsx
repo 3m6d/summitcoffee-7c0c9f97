@@ -124,9 +124,9 @@ const SwiperHero = () => {
 
       {/* Main Content */}
       <div className="relative z-10 container mx-auto px-4 sm:px-6 min-h-screen flex items-center pt-20 pb-16">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-16 w-full">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-6 lg:gap-8 w-full">
           {/* Text Content */}
-          <div className="flex-1 max-w-xl order-2 lg:order-1">
+          <div className="flex-1 max-w-xl order-2 lg:order-1 lg:ml-32 lg:pl-10">
             <AnimatePresence mode="wait">
               {/* Slide 1: Retail Peak */}
               {activeIndex === 0 && (
@@ -320,7 +320,7 @@ const SwiperHero = () => {
           </div>
 
           {/* Swiper Carousel — Product Images */}
-          <div className="flex-1 max-w-sm w-full order-1 lg:order-2 overflow-hidden">
+          <div className="flex-1 w-full max-w-md lg:max-w-lg order-1 lg:order-2 overflow-hidden lg:ml-8">
             <Swiper
               modules={[EffectFade, Autoplay, Pagination]}
               effect="fade"
@@ -328,18 +328,18 @@ const SwiperHero = () => {
               loop
               onSwiper={setSwiperInstance}
               onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-              className="swiper-hero"
+              className="swiper-hero w-full"
             >
               {/* Slide 1: Product */}
               <SwiperSlide>
                 <div
-                  className="flex items-center justify-center h-[50vh] sm:h-[60vh] cursor-pointer p-8"
+                  className="flex items-center justify-center min-h-[45vh] sm:min-h-[50vh] h-full cursor-pointer p-4 sm:p-6"
                   onClick={() => navigate("/shop")}
                 >
                   <motion.img
                     src={summitProduct}
                     alt="Summit Nepali Coffee – 100% Arabica Organic"
-                    className="max-h-[80%] w-auto object-contain"
+                    className="max-h-[70%] min-h-[200px] w-auto object-contain"
                     initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
@@ -353,13 +353,13 @@ const SwiperHero = () => {
               {/* Slide 2: Product with roast tint */}
               <SwiperSlide>
                 <div
-                  className="flex items-center justify-center h-[50vh] sm:h-[60vh] cursor-pointer p-8"
+                  className="flex items-center justify-center min-h-[45vh] sm:min-h-[50vh] h-full cursor-pointer p-4 sm:p-6"
                   onClick={() => navigate("/shop")}
                 >
                   <motion.img
                     src={summitProduct}
                     alt="Summit Nepali Coffee – Himalayan Arabica roast selection"
-                    className="max-h-[80%] w-auto object-contain"
+                    className="max-h-[70%] min-h-[200px] w-auto object-contain"
                     initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
@@ -370,21 +370,21 @@ const SwiperHero = () => {
                 </div>
               </SwiperSlide>
 
-              {/* Slide 3: Nepal Map — Our Story */}
+              {/* Slide 3: Product — Our Story */}
               <SwiperSlide>
                 <div
-                  className="flex items-center justify-center h-[50vh] sm:h-[60vh] cursor-pointer p-8"
+                  className="flex items-center justify-center min-h-[45vh] sm:min-h-[50vh] h-full cursor-pointer p-4 sm:p-6"
                   onClick={() => navigate("/story")}
                 >
                   <motion.img
-                    src={nepalMapImg}
-                    alt="Nepal – origin of Summit Coffee"
-                    className="max-h-[55%] w-auto object-contain"
+                    src={summitProduct}
+                    alt="Summit Coffee – From Summit to Cup"
+                    className="max-h-[70%] min-h-[200px] w-auto object-contain"
                     initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
                     style={{
-                      filter: "invert(1) brightness(0.7) sepia(1) hue-rotate(-10deg) saturate(0.6) drop-shadow(0 20px 40px hsl(28 35% 48% / 0.3))",
+                      filter: "drop-shadow(0 20px 40px hsl(28 35% 48% / 0.3))",
                     }}
                   />
                 </div>
@@ -393,13 +393,13 @@ const SwiperHero = () => {
               {/* Slide 4: Wholesale — Product */}
               <SwiperSlide>
                 <div
-                  className="flex items-center justify-center h-[50vh] sm:h-[60vh] cursor-pointer p-8"
+                  className="flex items-center justify-center min-h-[45vh] sm:min-h-[50vh] h-full cursor-pointer p-4 sm:p-6"
                   onClick={() => navigate("/contact")}
                 >
                   <motion.img
                     src={summitProduct}
                     alt="Summit Coffee – green bean wholesale"
-                    className="max-h-[80%] w-auto object-contain"
+                    className="max-h-[70%] min-h-[200px] w-auto object-contain"
                     initial={{ scale: 0.9, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}

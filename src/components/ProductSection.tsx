@@ -1,18 +1,15 @@
+import { useNavigate } from "react-router-dom";
 import ProductCard from "./ProductCard";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
+import { products } from "@/data/products";
 import summitProduct from "@/assets/summit-product.png";
-
-const products = [
-  { name: "Nuwakot Reserve", price: "$24", image: summitProduct },
-  { name: "Himalayan Morning", price: "$22", image: summitProduct },
-  { name: "Summit Dark", price: "$26", image: summitProduct },
-];
 
 const ProductSection = () => {
   const { ref, isVisible } = useScrollAnimation();
+  const navigate = useNavigate();
 
   return (
-    <section id="coffee" className="relative z-10 py-24 md:py-32">
+    <section id="coffee" className="relative z-10 py-24 md:py-32 bg-background">
       <div ref={ref} className="container mx-auto px-6">
         <div className={`text-center mb-16 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
           <p className="font-body text-sm tracking-[0.3em] uppercase text-accent mb-4">Our Collection</p>
@@ -24,11 +21,12 @@ const ProductSection = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {products.map((product, i) => (
             <div
-              key={product.name}
-              className={`transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+              key={product.id}
+              className={`cursor-pointer transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
               style={{ transitionDelay: `${(i + 1) * 150}ms` }}
+              onClick={() => navigate(`/shop/${product.id}`)}
             >
-              <ProductCard {...product} />
+              <ProductCard name={product.name} price={`$${product.price}`} image={summitProduct} />
             </div>
           ))}
         </div>
