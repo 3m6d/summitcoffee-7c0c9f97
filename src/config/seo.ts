@@ -25,7 +25,7 @@ export const OG_IMAGE = `${SITE.url}/og-image.jpg`;
 
 /** Kept in sync with src/data/products.ts (that file imports images, so it can't be used here). */
 export const SEO_PRODUCTS = [
-  { id: "kavre", name: "Kavre Arabica", district: "Kavre", altitude: "1,200 masl", notes: "caramel, milk chocolate and almond" },
+  { id: "kavre", name: "Kavre Arabica", district: "Kavre", altitude: "1,200 masl", notes: "slight citrus, lime water, peanut and chocolate; light-bodied, clean and citric-forward" },
   { id: "gorkha", name: "Gorkha Arabica", district: "Gorkha", altitude: "1,400 masl", notes: "toffee, orange peel and cocoa" },
   { id: "lamjung", name: "Lamjung Arabica", district: "Lamjung", altitude: "up to 1,600 masl", notes: "jasmine, bergamot and red apple" },
 ] as const;

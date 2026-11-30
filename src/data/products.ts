@@ -41,6 +41,10 @@ export interface Product {
   description: string;
 }
 
+/** Kavre's cupping profile; it is the same whichever roast is selected. */
+const KAVRE_PROFILE =
+  "Slight citrus · Grassy · Peanut & chocolate aroma · Lime water · Light body · Vegetal · Clean, citric-forward";
+
 export const products: Product[] = [
   {
     id: "kavre",
@@ -52,12 +56,12 @@ export const products: Product[] = [
     defaultRoast: "medium",
     image: summitBag,
     tastingNotes: {
-      light: "Honey · Citrus · Black tea",
-      medium: "Caramel · Milk chocolate · Almond",
-      dark: "Dark chocolate · Brown sugar · Toasted nut",
+      light: KAVRE_PROFILE,
+      medium: KAVRE_PROFILE,
+      dark: KAVRE_PROFILE,
     },
     description:
-      "Grown at 1,200 masl in the hills of Kavrepalanchok. A smooth, balanced everyday Arabica that works beautifully as espresso or filter.",
+      "Grown at 1,200 masl in the hills of Kavrepalanchok. A light-bodied, clean and citric-forward Arabica, with peanut and chocolate in the aroma and a lime-water brightness in the cup.",
   },
   {
     id: "gorkha",

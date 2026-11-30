@@ -14,7 +14,7 @@ const ProductSection = () => {
         <div className={`text-center mb-16 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
           <p className="font-body text-sm tracking-[0.3em] uppercase text-accent mb-4">Our Collection</p>
           <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground">
-            Single Origin. Peak Flavor.
+            Direct Origin, Coffee Flavour.
           </h2>
           <p className="font-body text-muted-foreground max-w-xl mx-auto mt-4">
             Three Nepali origins — Kavre, Gorkha and Lamjung — each roasted to order. Available for retail and wholesale.
