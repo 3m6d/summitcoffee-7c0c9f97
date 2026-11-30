@@ -4,88 +4,120 @@ import coffeeBag3 from "@/assets/coffee-bag-3.png";
 
 export type RoastLevel = "light" | "medium" | "dark";
 
+/** Only the 1 kg bag has a public price. 500 g and 250 g are available on request. */
+export const PRICE_PER_KG_NPR = 3200;
+
+export const PACK_SIZES = [
+  { id: "1kg", label: "1 kg", price: PRICE_PER_KG_NPR },
+  { id: "500g", label: "500 g", price: null },
+  { id: "250g", label: "250 g", price: null },
+] as const;
+export type PackSizeId = (typeof PACK_SIZES)[number]["id"];
+
+export const GRIND_OPTIONS = [
+  { id: "whole", label: "Whole bean" },
+  { id: "espresso", label: "Ground – Espresso" },
+  { id: "filter", label: "Ground – Filter / Pour-over" },
+  { id: "french-press", label: "Ground – French press" },
+] as const;
+export type GrindId = (typeof GRIND_OPTIONS)[number]["id"];
+
+export const ROAST_OPTIONS: { level: RoastLevel; label: string; color: string }[] = [
+  { level: "light", label: "Light", color: "#C4A882" },
+  { level: "medium", label: "Medium", color: "#8C6B50" },
+  { level: "dark", label: "Dark", color: "#3D2517" },
+];
+
+export const formatNpr = (amount: number) => `Rs ${amount.toLocaleString("en-IN")}`;
+
 export interface Product {
   id: string;
   name: string;
+  district: string;
   origin: string;
   altitude: string;
+  altitudeMeters: number;
   defaultRoast: RoastLevel;
-  price: number;
   image: string;
   tastingNotes: Record<RoastLevel, string>;
   description: string;
-  process: string;
-  variety: string;
 }
 
 export const products: Product[] = [
   {
-    id: "nuwakot-reserve",
-    name: "Nuwakot Reserve",
-    origin: "Nuwakot, Nepal",
-    altitude: "1,600m",
-    defaultRoast: "dark",
-    price: 24,
-    image: coffeeBag1,
-    tastingNotes: {
-      light: "Honey · Bergamot · Lemon zest",
-      medium: "Caramel · Toasted almond · Dried fig",
-      dark: "Dark chocolate · Walnut · Brown sugar",
-    },
-    description: "A bold, full-bodied roast from the terraced hills of Nuwakot. Sun-dried and hand-sorted by families who have farmed these slopes for generations.",
-    process: "Glacial Washed",
-    variety: "Arabica SL28",
-  },
-  {
-    id: "himalayan-morning",
-    name: "Himalayan Morning",
-    origin: "Sindhupalchok, Nepal",
-    altitude: "1,500m",
-    defaultRoast: "light",
-    price: 22,
+    id: "kavre",
+    name: "Kavre Arabica",
+    district: "Kavre",
+    origin: "Kavrepalanchok, Nepal",
+    altitude: "1,200 masl",
+    altitudeMeters: 1200,
+    defaultRoast: "medium",
     image: coffeeBag2,
     tastingNotes: {
-      light: "Honey · Citrus blossom · Jasmine",
-      medium: "Stone fruit · Toffee · Chamomile",
-      dark: "Roasted hazelnut · Maple · Cocoa",
+      light: "Honey · Citrus · Black tea",
+      medium: "Caramel · Milk chocolate · Almond",
+      dark: "Dark chocolate · Brown sugar · Toasted nut",
     },
-    description: "A bright, delicate roast washed in glacial streams at the foot of the Langtang range. The cleanest cup you'll ever taste.",
-    process: "Glacial Washed",
-    variety: "Arabica Typica",
+    description:
+      "Grown at 1,200 masl in the hills of Kavrepalanchok. A smooth, balanced everyday Arabica that works beautifully as espresso or filter.",
   },
   {
-    id: "summit-dark",
-    name: "Summit Dark",
+    id: "gorkha",
+    name: "Gorkha Arabica",
+    district: "Gorkha",
     origin: "Gorkha, Nepal",
-    altitude: "1,700m",
-    defaultRoast: "dark",
-    price: 26,
+    altitude: "1,400 masl",
+    altitudeMeters: 1400,
+    defaultRoast: "medium",
+    image: coffeeBag1,
+    tastingNotes: {
+      light: "Stone fruit · Floral · Honey",
+      medium: "Toffee · Orange peel · Cocoa",
+      dark: "Cocoa · Molasses · Spice",
+    },
+    description:
+      "Grown at 1,400 masl in the Gorkha hills. Sweet and rounded with a clean finish — a favourite for cafés building a house espresso.",
+  },
+  {
+    id: "lamjung",
+    name: "Lamjung Arabica",
+    district: "Lamjung",
+    origin: "Lamjung, Nepal",
+    altitude: "up to 1,600 masl",
+    altitudeMeters: 1600,
+    defaultRoast: "light",
     image: coffeeBag3,
     tastingNotes: {
-      light: "Green apple · Floral · White tea",
-      medium: "Praline · Orange peel · Spice",
-      dark: "Smoked cedar · Molasses · Black cherry",
+      light: "Jasmine · Bergamot · Lemon zest",
+      medium: "Red apple · Caramel · Hazelnut",
+      dark: "Bittersweet chocolate · Walnut · Maple",
     },
-    description: "Our darkest roast, grown in the shadow of Manaslu. Intense, smoky, and unforgettable. For those who seek the summit.",
-    process: "Natural Sun-Dried",
-    variety: "Arabica Bourbon",
+    description:
+      "Our highest-grown coffee, from farms in Lamjung reaching 1,600 masl. Slower ripening gives a brighter, more complex cup — at its best as a light or medium roast.",
   },
 ];
 
-export const brewingRecommendations: Record<RoastLevel, { method: string; gear: string; reason: string }> = {
+/** Old product URLs from the previous site, mapped so shared links still work. */
+export const LEGACY_PRODUCT_IDS: Record<string, string> = {
+  "nuwakot-reserve": "kavre",
+  "himalayan-morning": "lamjung",
+  "summit-dark": "gorkha",
+};
+
+export const brewingRecommendations: Record<RoastLevel, { method: string; reason: string }> = {
   light: {
     method: "Pour-Over (V60 / Chemex)",
-    gear: "Summit Ceramic Pour-Over Dripper",
-    reason: "A light roast's delicate florals and bright acidity shine through a slow, controlled pour-over extraction. The paper filter keeps the cup crystal clear.",
+    reason:
+      "A light roast's delicate florals and bright acidity shine through a slow, controlled pour-over extraction. The paper filter keeps the cup crystal clear.",
   },
   medium: {
-    method: "AeroPress / Clever Dripper",
-    gear: "Summit AeroPress Travel Kit",
-    reason: "Medium roasts have the widest flavor range. The AeroPress gives you full control over immersion time, bringing out caramel sweetness and balanced body.",
+    method: "AeroPress / Espresso",
+    reason:
+      "Medium roasts have the widest flavour range. AeroPress or espresso brings out caramel sweetness and a balanced body.",
   },
   dark: {
     method: "French Press / Moka Pot",
-    gear: "Summit Copper French Press",
-    reason: "A high-altitude bean deserves a full-immersion extraction. The French Press highlights chocolatey undertones and delivers a rich, velvety body.",
+    reason:
+      "Full-immersion extraction highlights chocolatey undertones and delivers a rich, velvety body.",
   },
 };

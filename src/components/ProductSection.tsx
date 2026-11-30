@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import ProductCard from "./ProductCard";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
-import { products } from "@/data/products";
+import { products, PRICE_PER_KG_NPR, formatNpr } from "@/data/products";
 import summitProduct from "@/assets/summit-product.png";
 
 const ProductSection = () => {
@@ -16,6 +16,9 @@ const ProductSection = () => {
           <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground">
             Single Origin. Peak Flavor.
           </h2>
+          <p className="font-body text-muted-foreground max-w-xl mx-auto mt-4">
+            Three Nepali origins — Kavre, Gorkha and Lamjung — each roasted to order. Available for retail and wholesale.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
@@ -26,7 +29,13 @@ const ProductSection = () => {
               style={{ transitionDelay: `${(i + 1) * 150}ms` }}
               onClick={() => navigate(`/shop/${product.id}`)}
             >
-              <ProductCard name={product.name} price={`$${product.price}`} image={summitProduct} />
+              <ProductCard
+                name={product.name}
+                origin={product.origin}
+                altitude={product.altitude}
+                price={`${formatNpr(PRICE_PER_KG_NPR)} / kg`}
+                image={summitProduct}
+              />
             </div>
           ))}
         </div>

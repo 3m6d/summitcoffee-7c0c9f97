@@ -1,10 +1,20 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { Coffee, Store, Leaf, X, Send, CheckCircle, Facebook, Instagram } from "lucide-react";
+import { Coffee, Store, Leaf, X, Send, CheckCircle, Facebook, Instagram, Mail, MessageCircle, Phone } from "lucide-react";
+import { BeanIcon } from "@/components/BeanLoader";
+import { ApiError, submitContact, type MessageType } from "@/lib/api";
+import { SITE, mailtoLink, whatsappLink } from "@/config/site";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import nepalSvg from "@/assets/nepal-districts.svg";
 
-type CardType = "retail" | "wholesale" | "green" | null;
+type CardType = "retail" | "wholesale" | "green" | "general" | null;
+
+const MESSAGE_TYPE: Record<Exclude<CardType, null>, MessageType> = {
+  retail: "general",
+  general: "general",
+  wholesale: "custom_roast",
+  green: "green",
+};
 
 interface ContactCard {
   id: CardType;
@@ -33,9 +43,9 @@ const cards: ContactCard[] = [
   {
     id: "wholesale",
     icon: Store,
-    title: "The Café Partner",
-    copy: "Elevate your menu with the world's highest coffee. From custom blends to barista training, let's grow your café together.",
-    action: "Request a Tasting Sample",
+    title: "Café Partner & Custom Roasting",
+    copy: "Wholesale coffee for cafés, hotels and offices, roasted in our own factory on a 15 kg commercial roaster. Our roaster brings 12+ years of experience to build a custom profile for your menu.",
+    action: "Request Wholesale / Custom Roast",
     hoverBg: "#F2E8DF",
     hoverText: "#1A0F0A",
     accentColor: "#8C6B50",
@@ -45,8 +55,8 @@ const cards: ContactCard[] = [
     id: "green",
     icon: Leaf,
     title: "The Green Bean Buyer",
-    copy: "Direct from the Himalayan hills. Traceable, high-altitude green coffee for roasteries worldwide. View our current lots and cupping scores.",
-    action: "Download Stock Sheet",
+    copy: "Green Arabica from Kavre (1,200 masl), Gorkha (1,400 masl) and Lamjung (up to 1,600 masl). Tell us your volume and we'll share what's currently available.",
+    action: "Request Green Bean Offer",
     hoverBg: "#2A2E1F",
     hoverText: "#E8EDDA",
     accentColor: "#8B9B6B",
@@ -57,42 +67,46 @@ const cards: ContactCard[] = [
 /* ---------- Form fields per type ---------- */
 const RetailFields = () => (
   <>
-    <FormField label="Your Name" name="name" placeholder="Jane Doe" />
-    <FormField label="Email" name="email" type="email" placeholder="you@example.com" />
+    <FormField label="Your Name *" name="name" placeholder="Your name" required />
+    <FormField label="Email *" name="email" type="email" placeholder="you@example.com" required />
+    <FormField label="Phone / WhatsApp" name="phone" type="tel" placeholder="98XXXXXXXX" />
     <FormField label="Your Brewing Method" name="method" placeholder="Pour-over, Espresso, French Press..." />
-    <FormTextarea label="How can we help?" name="message" placeholder="Tell us about your coffee journey..." />
+    <FormTextarea label="How can we help? *" name="message" placeholder="Tell us about your coffee journey..." />
   </>
 );
 
 const WholesaleFields = () => (
   <>
-    <FormField label="Café / Business Name" name="business" placeholder="Your café or restaurant" />
-    <FormField label="Contact Name" name="name" placeholder="Full name" />
-    <FormField label="Email" name="email" type="email" placeholder="business@email.com" />
-    <FormField label="Estimated Monthly Volume (kg)" name="volume" placeholder="e.g. 50kg" />
-    <FormField label="Equipment Needs" name="equipment" placeholder="Grinder, Espresso Machine, Training..." />
-    <FormTextarea label="Tell us about your vision" name="message" placeholder="What's your café concept? How can Summit elevate your menu?" />
+    <FormField label="Café / Business Name" name="business" placeholder="Your café, hotel or shop" />
+    <FormField label="Contact Name *" name="name" placeholder="Full name" required />
+    <FormField label="Email *" name="email" type="email" placeholder="business@email.com" required />
+    <FormField label="Phone / WhatsApp" name="phone" type="tel" placeholder="98XXXXXXXX" />
+    <FormField label="Estimated Monthly Volume" name="volume" placeholder="e.g. 20 kg" />
+    <FormField label="Bag Sizes" name="bag_sizes" placeholder="1 kg, 500 g, 250 g" />
+    <FormField label="Roast / Profile Wanted" name="roast_profile" placeholder="Espresso medium-dark, filter light, or custom" />
+    <FormTextarea label="Tell us what you need *" name="message" placeholder="Brew methods, flavour you're after, delivery location, samples…" />
   </>
 );
 
 const GreenBeanFields = () => (
   <>
     <FormField label="Roastery / Company Name" name="company" placeholder="Your roastery" />
-    <FormField label="Contact Name" name="name" placeholder="Full name" />
-    <FormField label="Email" name="email" type="email" placeholder="sourcing@roastery.com" />
+    <FormField label="Contact Name *" name="name" placeholder="Full name" required />
+    <FormField label="Email *" name="email" type="email" placeholder="sourcing@roastery.com" required />
+    <FormField label="Phone / WhatsApp" name="phone" type="tel" placeholder="+977 98XXXXXXXX" />
     <FormField label="Target Volume (60kg bags)" name="volume" placeholder="e.g. 20 bags" />
     <FormField label="Shipping Region" name="region" placeholder="Europe, North America, Asia..." />
     <div className="grid grid-cols-2 gap-4">
       <FormField label="Preferred Process" name="process" placeholder="Washed, Natural, Honey" />
       <FormField label="Sample Request" name="sample" placeholder="250g, 1kg" />
     </div>
-    <FormTextarea label="Additional notes" name="message" placeholder="Cupping preferences, certifications needed, etc." />
+    <FormTextarea label="Additional notes *" name="message" placeholder="Origin preference (Kavre / Gorkha / Lamjung), cupping preferences, certifications…" />
   </>
 );
 
 /* ---------- Reusable form atoms ---------- */
-const FormField = ({ label, name, type = "text", placeholder }: {
-  label: string; name: string; type?: string; placeholder?: string;
+const FormField = ({ label, name, type = "text", placeholder, required = false }: {
+  label: string; name: string; type?: string; placeholder?: string; required?: boolean;
 }) => (
   <div>
     <label htmlFor={name} className="block font-body text-xs tracking-wider uppercase text-muted-foreground mb-2">
@@ -103,6 +117,7 @@ const FormField = ({ label, name, type = "text", placeholder }: {
       name={name}
       type={type}
       placeholder={placeholder}
+      required={required}
       maxLength={255}
       className="w-full bg-transparent border rounded-sm px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-accent transition-colors"
       style={{ borderColor: "hsl(var(--border))" }}
@@ -122,7 +137,8 @@ const FormTextarea = ({ label, name, placeholder }: {
       name={name}
       rows={4}
       placeholder={placeholder}
-      maxLength={1000}
+      required
+      maxLength={4000}
       className="w-full bg-transparent border rounded-sm px-4 py-3 font-body text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-accent transition-colors resize-none"
       style={{ borderColor: "hsl(var(--border))" }}
     />
@@ -133,18 +149,42 @@ const FormTextarea = ({ label, name, placeholder }: {
 const ContactHub = () => {
   const [hoveredCard, setHoveredCard] = useState<CardType>(null);
   const [activeCard, setActiveCard] = useState<CardType>(null);
-  const [sendState, setSendState] = useState<"idle" | "sending" | "sent">("idle");
+  const [sendState, setSendState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [sendError, setSendError] = useState("");
+  const [reference, setReference] = useState("");
   const navigate = useNavigate();
   const { ref, isVisible } = useScrollAnimation(0.1);
 
-  const handleSend = () => {
-    setSendState("sending");
-    setTimeout(() => setSendState("sent"), 1500);
-    setTimeout(() => {
-      setSendState("idle");
-      setActiveCard(null);
-    }, 3500);
+  const closeModal = () => {
+    setActiveCard(null);
+    setSendState("idle");
+    setSendError("");
   };
+
+  const handleSend = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!activeCard) return;
+    const data = Object.fromEntries(new FormData(e.currentTarget).entries()) as Record<string, string>;
+    const { name = "", email = "", phone = "", message = "", website = "", business = "", company = "", ...rest } = data;
+    const details = Object.fromEntries(Object.entries(rest).filter(([, v]) => v.trim() !== ""));
+    setSendState("sending");
+    setSendError("");
+    try {
+      const res = await submitContact({
+        type: MESSAGE_TYPE[activeCard],
+        name, email, phone, message, website,
+        business_name: business || company,
+        details,
+      });
+      setReference(res.reference);
+      setSendState("sent");
+    } catch (err) {
+      setSendError(err instanceof ApiError ? err.message : "Something went wrong. Please try again.");
+      setSendState("error");
+    }
+  };
+
+  const wa = whatsappLink("Hello Summit Nepali Coffee, ");
 
   return (
     <section id="contact" className="relative py-24 md:py-32 overflow-hidden" style={{ backgroundColor: "#1A0F0A" }}>
@@ -174,9 +214,9 @@ const ContactHub = () => {
         {/* Header */}
         <div className={`text-center mb-16 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
           <p className="font-body text-sm tracking-[0.3em] uppercase text-accent mb-4">Partnership Hub</p>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4">
+          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4">
             Three Paths to the <span className="italic text-accent">Summit.</span>
-          </h2>
+          </h1>
           <p className="font-body text-muted-foreground max-w-xl mx-auto mb-6">
             Whether you brew at home, run a café, or source green beans—we have a path for you.
           </p>
@@ -209,6 +249,9 @@ const ContactHub = () => {
                 onMouseEnter={() => setHoveredCard(card.id)}
                 onMouseLeave={() => setHoveredCard(null)}
                 onClick={() => card.id === "retail" ? navigate("/shop") : setActiveCard(card.id)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (card.id === "retail") navigate("/shop"); else setActiveCard(card.id); } }}
               >
                 {/* Icon */}
                 <div className="w-14 h-14 rounded-full border flex items-center justify-center mb-6 transition-colors duration-500"
@@ -246,13 +289,36 @@ const ContactHub = () => {
             );
           })}
         </div>
+
+        {/* Direct contact */}
+        <div className="max-w-3xl mx-auto mt-12 flex flex-wrap items-center justify-center gap-3 font-body text-sm">
+          <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border text-foreground hover:text-accent transition-colors" style={{ borderColor: "hsl(var(--border))" }}>
+            <Mail size={16} /> {SITE.email}
+          </a>
+          {wa && (
+            <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border text-foreground hover:text-accent transition-colors" style={{ borderColor: "hsl(var(--border))" }}>
+              <MessageCircle size={16} /> WhatsApp
+            </a>
+          )}
+          {SITE.phoneDisplay && (
+            <a href={`tel:${SITE.phoneDisplay.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border text-foreground hover:text-accent transition-colors" style={{ borderColor: "hsl(var(--border))" }}>
+              <Phone size={16} /> {SITE.phoneDisplay}
+            </a>
+          )}
+          <button type="button" onClick={() => setActiveCard("general")} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border text-foreground hover:text-accent transition-colors" style={{ borderColor: "hsl(var(--border))" }}>
+            <Send size={16} /> Send us a message
+          </button>
+        </div>
       </div>
 
       {/* ---- Modal ---- */}
       {activeCard && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          onClick={(e) => { if (e.target === e.currentTarget) setActiveCard(null); }}
+          onClick={(e) => { if (e.target === e.currentTarget) closeModal(); }}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="contact-modal-title"
         >
           {/* Backdrop */}
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-fade-up" style={{ animationDuration: "0.3s" }} />
@@ -268,7 +334,8 @@ const ContactHub = () => {
           >
             {/* Close button */}
             <button
-              onClick={() => setActiveCard(null)}
+              onClick={closeModal}
+              aria-label="Close"
               className="absolute top-4 right-4 text-muted-foreground hover:text-foreground transition-colors"
             >
               <X size={20} />
@@ -277,49 +344,64 @@ const ContactHub = () => {
             {/* Modal header */}
             <div className="mb-8">
               <p className="font-body text-xs tracking-[0.2em] uppercase text-accent mb-2">
-                {activeCard === "retail" && "Home Enthusiast"}
-                {activeCard === "wholesale" && "Café Partnership"}
+                {(activeCard === "retail" || activeCard === "general") && "Get in touch"}
+                {activeCard === "wholesale" && "Wholesale & Custom Roasting"}
                 {activeCard === "green" && "Green Bean Sourcing"}
               </p>
-              <h3 className="font-display text-2xl md:text-3xl font-bold text-foreground">
-                {activeCard === "retail" && "Let's perfect your brew."}
-                {activeCard === "wholesale" && "Elevate your menu."}
+              <h3 id="contact-modal-title" className="font-display text-2xl md:text-3xl font-bold text-foreground">
+                {(activeCard === "retail" || activeCard === "general") && "Let's perfect your brew."}
+                {activeCard === "wholesale" && "Your roast, your menu."}
                 {activeCard === "green" && "Source the Summit."}
               </h3>
             </div>
 
             {/* Form */}
-            <form onSubmit={(e) => { e.preventDefault(); handleSend(); }} className="space-y-5">
-              {activeCard === "retail" && <RetailFields />}
+            {sendState === "sent" ? (
+              <div className="text-center py-6">
+                <CheckCircle size={40} className="mx-auto mb-4 text-accent" />
+                <p className="font-display text-xl text-foreground mb-2">Message sent — thank you!</p>
+                <p className="font-body text-sm text-muted-foreground mb-6">Reference <strong className="text-foreground">{reference}</strong>. We'll reply by email{wa ? " or WhatsApp" : ""} soon.</p>
+                <button type="button" onClick={closeModal} className="px-5 py-2.5 rounded-sm border font-body text-sm text-foreground" style={{ borderColor: "hsl(var(--border))" }}>Close</button>
+              </div>
+            ) : (
+            <form onSubmit={handleSend} className="space-y-5">
+              {/* Honeypot: hidden from people, bots fill it in */}
+              <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                <label>Website<input name="website" tabIndex={-1} autoComplete="off" defaultValue="" /></label>
+              </div>
+              {(activeCard === "retail" || activeCard === "general") && <RetailFields />}
               {activeCard === "wholesale" && <WholesaleFields />}
               {activeCard === "green" && <GreenBeanFields />}
+
+              {sendState === "error" && (
+                <div role="alert" className="rounded-sm border p-3 font-body text-sm" style={{ borderColor: "rgb(248 113 113 / 0.5)", backgroundColor: "rgb(248 113 113 / 0.08)" }}>
+                  <p className="text-red-300">{sendError}</p>
+                  <p className="text-muted-foreground mt-1">
+                    You can also email us at <a className="text-accent underline" href={mailtoLink("Enquiry", "")}>{SITE.email}</a>.
+                  </p>
+                </div>
+              )}
 
               {/* Send button with animation */}
               <button
                 type="submit"
-                disabled={sendState !== "idle"}
+                disabled={sendState === "sending"}
                 className="w-full py-4 rounded-sm font-body text-sm font-semibold tracking-wide transition-all duration-500 flex items-center justify-center gap-2 group overflow-hidden relative"
                 style={{
-                  backgroundColor: sendState === "sent" ? "#3B7A3B" : "hsl(var(--accent))",
+                  backgroundColor: "hsl(var(--accent))",
                   color: "hsl(var(--accent-foreground))",
                 }}
               >
-                {sendState === "idle" && (
+                {(sendState === "idle" || sendState === "error") && (
                   <>
                     <span>Send Message</span>
                     <Send size={16} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </>
                 )}
                 {sendState === "sending" && (
-                  <span className="flex items-center gap-2">
-                    <Send size={16} className="animate-bounce" />
+                  <span className="flex items-center gap-3">
+                    <BeanIcon size={20} />
                     Sending...
-                  </span>
-                )}
-                {sendState === "sent" && (
-                  <span className="flex items-center gap-2">
-                    <CheckCircle size={16} />
-                    Message Sent!
                   </span>
                 )}
 
@@ -327,6 +409,7 @@ const ContactHub = () => {
                 <span className="absolute inset-0 bg-foreground/10 translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-out" />
               </button>
             </form>
+            )}
           </div>
         </div>
       )}

@@ -1,4 +1,5 @@
-import { Facebook, Instagram } from "lucide-react";
+import { Facebook, Instagram, Mail, MessageCircle, Phone } from "lucide-react";
+import { SITE, whatsappLink } from "@/config/site";
 import { Link } from "react-router-dom";
 import summitLogo from "@/assets/summit-logo.jpg";
 
@@ -25,7 +26,7 @@ const Footer = () => {
               </div>
             </div>
             <p className="font-body text-sm text-muted-foreground leading-relaxed max-w-xs">
-              Direct-origin specialty coffee from the highlands of Nepal. Every cup supports local farming families.
+              Specialty Arabica from Kavre, Gorkha and Lamjung, roasted to order in our own factory on a 15 kg commercial roaster. Retail &amp; wholesale.
             </p>
           </div>
 
@@ -36,6 +37,7 @@ const Footer = () => {
               <Link to="/" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Home</Link>
               <Link to="/shop" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Coffee Collection</Link>
               <Link to="/story" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Our Story</Link>
+              <Link to="/contact" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Wholesale &amp; Custom Roasting</Link>
               <Link to="/contact" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Contact</Link>
             </div>
           </div>
@@ -44,13 +46,19 @@ const Footer = () => {
           <div>
             <h4 className="font-display text-sm tracking-wider text-cream mb-4">CONTACT</h4>
             <div className="space-y-3 font-body text-sm text-muted-foreground">
-              <p>info@summitnepali.coffee</p>
-              <p>Kathmandu, Nepal</p>
+              <a href={`mailto:${SITE.email}`} className="flex items-center gap-2 hover:text-gold transition-colors"><Mail size={16} /> {SITE.email}</a>
+              {SITE.phoneDisplay && (
+                <a href={`tel:${SITE.phoneDisplay.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2 hover:text-gold transition-colors"><Phone size={16} /> {SITE.phoneDisplay}</a>
+              )}
+              {SITE.whatsapp && (
+                <a href={whatsappLink("Hello Summit Nepali Coffee, ")} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-gold transition-colors"><MessageCircle size={16} /> WhatsApp us</a>
+              )}
+              <p>{SITE.city}, {SITE.country}</p>
               <div className="flex items-center gap-4 mt-4">
-                <a href="https://www.facebook.com/summitnepalicoffee/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-gold transition-colors">
+                <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" aria-label="Summit Nepali Coffee on Facebook" className="text-muted-foreground hover:text-gold transition-colors">
                   <Facebook size={20} />
                 </a>
-                <a href="https://www.instagram.com/summitnepalicoffee/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-gold transition-colors">
+                <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Summit Nepali Coffee on Instagram" className="text-muted-foreground hover:text-gold transition-colors">
                   <Instagram size={20} />
                 </a>
               </div>
@@ -60,7 +68,7 @@ const Footer = () => {
 
         <div className="mt-16 pt-8 border-t flex flex-col md:flex-row items-center justify-between gap-4" style={{ borderColor: "hsl(var(--border))" }}>
           <p className="font-body text-xs text-muted-foreground">
-            © 2026 Summit Nepali Coffee. All rights reserved.
+            © {new Date().getFullYear()} Summit Nepali Coffee. All rights reserved.
           </p>
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 border rounded-full flex items-center justify-center" style={{ borderColor: "hsl(var(--gold) / 0.3)" }}>

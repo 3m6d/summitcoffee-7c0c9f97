@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Factory, Flame, Store } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import nepalSvg from "@/assets/nepal-districts.svg";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { products, type RoastLevel } from "@/data/products";
+import { products, PRICE_PER_KG_NPR, formatNpr, type RoastLevel } from "@/data/products";
 
 const roastOptions: { level: RoastLevel; label: string }[] = [
   { level: "light", label: "Light" },
@@ -49,38 +50,6 @@ const RoastSelector = ({
   </div>
 );
 
-/* Roast countdown timer */
-const RoastCountdown = () => {
-  const [hours, setHours] = useState(0);
-  const [mins, setMins] = useState(0);
-
-  useEffect(() => {
-    const update = () => {
-      const now = new Date();
-      const nextRoast = new Date(now);
-      nextRoast.setHours(Math.ceil(now.getHours() / 6) * 6, 0, 0, 0);
-      if (nextRoast <= now) nextRoast.setHours(nextRoast.getHours() + 6);
-      const diff = nextRoast.getTime() - now.getTime();
-      setHours(Math.floor(diff / 3600000));
-      setMins(Math.floor((diff % 3600000) / 60000));
-    };
-    update();
-    const id = setInterval(update, 60000);
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border"
-      style={{ borderColor: "hsl(var(--accent) / 0.2)", backgroundColor: "hsl(var(--accent) / 0.05)" }}
-    >
-      <span className="block w-2 h-2 rounded-full bg-accent animate-pulse" />
-      <span className="font-body text-xs text-accent">
-        Next roast cycle in <strong>{hours}h {mins}m</strong>
-      </span>
-    </div>
-  );
-};
-
 const Shop = () => {
   const [roasts, setRoasts] = useState<Record<string, RoastLevel>>(
     Object.fromEntries(products.map((p) => [p.id, p.defaultRoast]))
@@ -108,9 +77,16 @@ const Shop = () => {
               The Tailored <span className="italic text-accent">Brew.</span>
             </h1>
             <p className="font-body text-muted-foreground max-w-lg mx-auto mb-6">
-              Summit Signature Arabica — hand-selected and slow-roasted to honor the Himalayan climate.
+              Single-origin Arabica from Kavre, Gorkha and Lamjung — roasted to order in our own factory.
             </p>
-            <RoastCountdown />
+            <div className="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-5 py-2.5 rounded-full border font-body text-xs text-accent"
+              style={{ borderColor: "hsl(var(--accent) / 0.2)", backgroundColor: "hsl(var(--accent) / 0.05)" }}>
+              <span><strong>{formatNpr(PRICE_PER_KG_NPR)}</strong> per kg</span>
+              <span aria-hidden="true">·</span>
+              <span>Also in 500 g &amp; 250 g</span>
+              <span aria-hidden="true">·</span>
+              <span>Retail &amp; wholesale</span>
+            </div>
           </div>
 
           {/* Staggered product grid */}
@@ -135,7 +111,7 @@ const Shop = () => {
                   >
                     <img
                       src={product.image}
-                      alt={product.name}
+                      alt={`${product.name} – coffee from ${product.origin}`}
                       className="h-56 object-contain group-hover:scale-105 transition-transform duration-700"
                     />
                     {/* Altitude badge */}
@@ -154,9 +130,9 @@ const Shop = () => {
                   {/* Details */}
                   <div className="p-6">
                     <p className="font-body text-xs tracking-[0.2em] uppercase text-muted-foreground mb-1">{product.origin}</p>
-                    <h3 className={`font-display text-xl font-semibold mb-3 transition-colors duration-500 ${isHoveredDark ? "text-cream" : "text-foreground"}`}>
+                    <h2 className={`font-display text-xl font-semibold mb-3 transition-colors duration-500 ${isHoveredDark ? "text-cream" : "text-foreground"}`}>
                       {product.name}
-                    </h3>
+                    </h2>
 
                     {/* Roast selector */}
                     <div className="mb-4">
@@ -170,18 +146,43 @@ const Shop = () => {
 
                     {/* Price + CTA */}
                     <div className="flex items-center justify-between">
-                      <span className="font-display text-2xl font-bold text-accent">${product.price}</span>
-                      <button
+                      <div>
+                        <span className="font-display text-2xl font-bold text-accent">{formatNpr(PRICE_PER_KG_NPR)}</span>
+                        <span className="font-body text-xs text-muted-foreground"> / kg</span>
+                      </div>
+                      <Link
+                        to={`/shop/${product.id}#order`}
                         className="bg-accent text-accent-foreground px-5 py-2.5 rounded-sm font-body text-sm font-semibold tracking-wide hover:opacity-90 transition-opacity"
-                        onClick={(e) => { e.stopPropagation(); navigate(`/shop/${product.id}`); }}
+                        onClick={(e) => e.stopPropagation()}
                       >
-                        View Details
-                      </button>
+                        Order Now
+                      </Link>
                     </div>
                   </div>
                 </div>
               );
             })}
+          </div>
+
+          {/* Factory / custom roast / wholesale */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto mt-16">
+            {[
+              { icon: Factory, title: "Our own roasting factory", text: "Every order is roasted fresh on our 15 kg commercial roaster — not sitting on a shelf." },
+              { icon: Flame, title: "Custom roast profiles", text: "Our roaster has 12+ years of experience. Tell us your brew method and target flavour; we'll build a profile for you." },
+              { icon: Store, title: "Wholesale for cafés", text: "1 kg, 500 g and 250 g bags for cafés, hotels, offices and resellers. Ask us for wholesale pricing." },
+            ].map(({ icon: Icon, title, text }) => (
+              <div key={title} className="rounded-lg border p-6" style={{ borderColor: "hsl(var(--border))", backgroundColor: "hsl(var(--card))" }}>
+                <Icon size={22} className="text-accent mb-3" />
+                <h3 className="font-display text-lg font-semibold text-foreground mb-2">{title}</h3>
+                <p className="font-body text-sm text-muted-foreground leading-relaxed">{text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-8">
+            <Link to="/contact" className="inline-block px-6 py-3 rounded-sm border font-body text-sm text-foreground hover:text-accent transition-colors"
+              style={{ borderColor: "hsl(var(--accent) / 0.4)" }}>
+              Wholesale &amp; custom roasting enquiries →
+            </Link>
           </div>
         </div>
       </div>

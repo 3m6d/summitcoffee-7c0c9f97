@@ -3,6 +3,7 @@ import SwiperHero from "@/components/SwiperHero";
 import CoffeeFillMap from "@/components/CoffeeFillMap";
 import OurJourneyBanner from "@/components/OurJourneyBanner";
 import ProductSection from "@/components/ProductSection";
+import RoastingSection from "@/components/RoastingSection";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -16,6 +17,7 @@ const Index = () => {
         <SwiperHero />
         <OurJourneyBanner />
         <ProductSection />
+        <RoastingSection />
         <Footer />
       </main>
     </div>

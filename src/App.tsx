@@ -1,14 +1,21 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import BeanLoader from "@/components/BeanLoader";
+import ScrollToTop from "@/components/ScrollToTop";
+import Seo from "@/components/Seo";
 import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
-import OurStory from "./pages/OurStory";
-import Shop from "./pages/Shop";
-import ProductDetail from "./pages/ProductDetail";
-import Contact from "./pages/Contact";
+
+// Home loads immediately; other pages are split out so the first visit is lighter.
+const OurStory = lazy(() => import("./pages/OurStory"));
+const Shop = lazy(() => import("./pages/Shop"));
+const ProductDetail = lazy(() => import("./pages/ProductDetail"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Admin = lazy(() => import("./pages/Admin"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
 
@@ -18,15 +25,26 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/story" element={<OurStory />} />
-          <Route path="/shop" element={<Shop />} />
-          <Route path="/shop/:id" element={<ProductDetail />} />
-          <Route path="/contact" element={<Contact />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <ScrollToTop />
+        <Seo />
+        <Suspense fallback={<BeanLoader fullScreen />}>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/story" element={<OurStory />} />
+            <Route path="/shop" element={<Shop />} />
+            <Route path="/shop/:id" element={<ProductDetail />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/admin" element={<Admin />} />
+            {/* Common alternative URLs people type or old links use */}
+            <Route path="/our-story" element={<Navigate to="/story" replace />} />
+            <Route path="/about" element={<Navigate to="/story" replace />} />
+            <Route path="/coffee" element={<Navigate to="/shop" replace />} />
+            <Route path="/products" element={<Navigate to="/shop" replace />} />
+            <Route path="/wholesale" element={<Navigate to="/contact" replace />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

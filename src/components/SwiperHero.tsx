@@ -302,9 +302,9 @@ const SwiperHero = () => {
                     }}
                   >
                     <p className="font-body text-base sm:text-lg text-muted-foreground leading-relaxed">
-                      Supplying roasteries and cafes with high-altitude,
-                      glacial-washed green beans. Traceable, sustainable, and
-                      purely Nepali.
+                      Wholesale roasted coffee and green beans for cafés,
+                      hotels and roasteries — plus custom roast profiles from
+                      our own 15 kg roaster. Traceable and purely Nepali.
                     </p>
                   </motion.div>
                   <motion.button

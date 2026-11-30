@@ -1,0 +1,13 @@
+# API folder: only the public endpoints are reachable from the web.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Never let the site's SPA fallback swallow API requests.
+  RewriteRule ^ - [L]
+</IfModule>
+
+# Block config, the shared library, SQL and example files.
+<FilesMatch "^(config\.php|config\.example\.php|schema\.sql|.*\.md)$">
+  Require all denied
+</FilesMatch>

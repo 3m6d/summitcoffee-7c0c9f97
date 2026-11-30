@@ -1,73 +1,71 @@
-# Welcome to your Lovable project
+# Summit Nepali Coffee — summitnepalicoffee.com
 
-## Project info
+React (Vite + Tailwind) frontend with a small PHP + MySQL backend for order requests,
+contact/wholesale enquiries and an admin dashboard. Built to run on Hostinger shared hosting.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+| Path | What it is |
+|---|---|
+| `/` `/shop` `/shop/kavre` `/shop/gorkha` `/shop/lamjung` `/story` `/contact` | Public pages |
+| `/admin` | Admin dashboard: orders + messages (password protected, not indexed) |
+| `/api/order.php` | Order requests (no online payment; you confirm by phone/WhatsApp) |
+| `/api/contact.php` | Contact, wholesale / custom-roast and green-bean enquiries |
+| `/api/admin.php` | Admin API used by `/admin` |
 
-## How can I edit this code?
+## Where to change things
 
-There are several ways of editing your application.
+| What | File |
+|---|---|
+| Email, WhatsApp number, phone, social links | `src/config/site.ts` |
+| Coffees, 1 kg price, bag sizes, grinds, tasting notes | `src/data/products.ts` |
+| Page titles, Google descriptions, structured data | `src/config/seo.ts` (keep product list in sync with `products.ts`) |
+| Redirects, HTTPS/www, caching | `public/.htaccess` |
+| Database password, admin login, notification email | `public_html/api/config.php` on the server (never in git) |
 
-**Use Lovable**
+## First-time setup on Hostinger
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+1. **Build the site** on your computer (Node 18+):
+   ```bash
+   npm install
+   npm run build
+   ```
+   This creates `dist/`. It contains every page as ready-made HTML, `sitemap.xml`, `robots.txt`, `.htaccess` and the `api/` folder.
 
-Changes made via Lovable will be committed automatically to this repo.
+2. **Upload** the *contents* of `dist/` (including the hidden `.htaccess` files) into `public_html/` using hPanel → File Manager or FTP.
 
-**Use your preferred IDE**
+3. **Create the database:** hPanel → Databases → MySQL Databases → create a database and user.
+   Open phpMyAdmin → select the database → Import → choose `api/schema.sql` from this repo.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+4. **Create the config:** in File Manager, copy `public_html/api/config.example.php` to `public_html/api/config.php` and fill in the database name, user and password, and your WhatsApp number.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+5. **Set the admin password:** visit `https://summitnepalicoffee.com/api/hash.php`, type a password (10+ characters), and paste the hash it shows into `config.php` as `admin_password_hash`. That page switches itself off once a hash is set.
 
-Follow these steps:
+6. **HTTPS:** hPanel → Security → SSL → turn on **Force HTTPS**.
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+7. **Log in** at `https://summitnepalicoffee.com/admin`.
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+8. **Google:** add the site in [Google Search Console](https://search.google.com/search-console), submit `https://summitnepalicoffee.com/sitemap.xml`, and request indexing for `/`, `/shop` and the three product pages.
 
-# Step 3: Install the necessary dependencies.
-npm i
+## Updating the site later
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+Run `npm run build` and upload `dist/` again. Your server's `api/config.php` is not in `dist/`, so it is never overwritten.
+
+## How orders work
+
+1. The customer picks coffee, roast (light / medium / dark / custom), size (1 kg Rs 3,200; 500 g and 250 g on request) and grind, then sends name, phone, address and notes.
+2. The order is saved in MySQL with a reference like `SNC-00012`. The customer gets a button to send the same order to your WhatsApp.
+3. You see it in `/admin`. Call or WhatsApp the customer with one tap, agree price, delivery and payment, then move the status: new → confirmed → roasting → dispatched → delivered.
+4. Optional: set `notify_email` in `config.php` to also get every order by email.
+
+Spam protection: hidden honeypot field, same-site check and a limit of 10 submissions per visitor per hour (`rate_limit_per_hour`).
+
+## Local development
+
+```bash
+npm install
+npm run dev        # frontend on http://localhost:8080
+npm run dev:api    # PHP API on http://127.0.0.1:8000 (needs PHP 8.1+ and MySQL)
 ```
 
-**Edit a file directly in GitHub**
+For the API locally, create a MySQL database, import `public/api/schema.sql`, and copy `public/api/config.example.php` to `public/api/config.php` (git-ignored).
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+> **Lovable:** the PHP backend runs on Hostinger only. If you publish from Lovable's own hosting, pages will work but orders, contact forms and `/admin` will not.

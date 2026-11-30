@@ -1,24 +1,26 @@
-import { Link, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { BeanIcon } from "@/components/BeanLoader";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <Link to="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </Link>
+const NotFound = () => (
+  <div className="min-h-screen flex flex-col" style={{ backgroundColor: "#1A0F0A" }}>
+    <Navbar />
+    <main className="flex-1 flex items-center justify-center px-6 pt-28 pb-20">
+      <div className="text-center max-w-md">
+        <div className="flex justify-center mb-6 opacity-80"><BeanIcon size={56} /></div>
+        <p className="font-body text-sm tracking-[0.3em] uppercase text-accent mb-3">404</p>
+        <h1 className="font-display text-4xl font-bold text-foreground mb-4">This trail doesn't lead anywhere.</h1>
+        <p className="font-body text-muted-foreground mb-8">The page you're looking for has moved or never existed.</p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link to="/" className="px-5 py-3 rounded-sm border font-body text-sm text-foreground hover:text-accent transition-colors" style={{ borderColor: "hsl(var(--border))" }}>Home</Link>
+          <Link to="/shop" className="px-5 py-3 rounded-sm bg-accent text-accent-foreground font-body text-sm font-semibold">Shop coffee</Link>
+          <Link to="/contact" className="px-5 py-3 rounded-sm border font-body text-sm text-foreground hover:text-accent transition-colors" style={{ borderColor: "hsl(var(--border))" }}>Contact</Link>
+        </div>
       </div>
-    </div>
-  );
-};
+    </main>
+    <Footer />
+  </div>
+);
 
 export default NotFound;

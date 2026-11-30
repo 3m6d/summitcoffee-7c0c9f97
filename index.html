@@ -2,27 +2,63 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="/summit-logo.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Summit Nepali Coffee | Direct-Origin Himalayan Coffee</title>
-    <meta name="description" content="Direct-origin specialty coffee from Nepal&#39;s highlands. Grown at 1,600m, washed in glacial streams.">
+    <title>Summit Nepali Coffee | Specialty Arabica Roasted to Order in Nepal</title>
+    <meta name="description" content="Specialty Arabica from Kavre, Gorkha and Lamjung (1,200–1,600 masl), roasted to order in our own Nepal factory on a 15 kg commercial roaster. Retail and wholesale." />
+    <meta name="robots" content="index, follow" />
     <meta name="author" content="Summit Nepali Coffee" />
-    
-    
+    <meta name="theme-color" content="#1A0F0A" />
+    <link rel="canonical" href="https://summitnepalicoffee.com/" />
+    <link rel="icon" type="image/jpeg" href="/summit-logo.jpg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/nn63FFAnJ6TrJYzGtioR4bC9B5r1/social-images/social-1773027249860-summit_nepali_coffee.webp">
+    <meta property="og:site_name" content="Summit Nepali Coffee" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://summitnepalicoffee.com/" />
+    <meta property="og:title" content="Summit Nepali Coffee | Specialty Arabica Roasted to Order in Nepal" />
+    <meta property="og:description" content="Specialty Arabica from Kavre, Gorkha and Lamjung (1,200–1,600 masl), roasted to order in our own Nepal factory on a 15 kg commercial roaster. Retail and wholesale." />
+    <meta property="og:image" content="https://summitnepalicoffee.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Summit Nepali Coffee – Himalayan Arabica roasted in Nepal" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@SummitNepaliCoffee" />
-    <meta name="twitter:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/nn63FFAnJ6TrJYzGtioR4bC9B5r1/social-images/social-1773027249860-summit_nepali_coffee.webp">
-    <meta property="og:title" content="Summit Nepali Coffee | Direct-Origin Himalayan Coffee">
-  <meta name="twitter:title" content="Summit Nepali Coffee | Direct-Origin Himalayan Coffee">
-  <meta property="og:description" content="Direct-origin specialty coffee from Nepal&#39;s highlands. Grown at 1,600m, washed in glacial streams.">
-  <meta name="twitter:description" content="Direct-origin specialty coffee from Nepal&#39;s highlands. Grown at 1,600m, washed in glacial streams.">
-</head>
+    <meta name="twitter:title" content="Summit Nepali Coffee | Specialty Arabica Roasted to Order in Nepal" />
+    <meta name="twitter:description" content="Specialty Arabica from Kavre, Gorkha and Lamjung (1,200–1,600 masl), roasted to order in our own Nepal factory on a 15 kg commercial roaster. Retail and wholesale." />
+    <meta name="twitter:image" content="https://summitnepalicoffee.com/og-image.jpg" />
+    <!--seo:jsonld-->
+
+    <style>
+      /* First-paint bean loader, shown until React mounts (React replaces #root's content). */
+      html, body { background: #1A0F0A; margin: 0; }
+      .boot { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+      .boot svg { animation: boot-tumble 1.4s cubic-bezier(.45,0,.55,1) infinite; transform-origin: 50% 60%; }
+      .boot ellipse { animation: boot-roast 2.8s ease-in-out infinite; }
+      .boot i { display: block; width: 26px; height: 6px; border-radius: 50%; background: rgba(0,0,0,.5); animation: boot-shadow 1.4s cubic-bezier(.45,0,.55,1) infinite; }
+      .boot span { font: 12px/1 "DM Sans", system-ui, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: #A0754A; }
+      @keyframes boot-tumble { 0% { transform: translateY(0) rotate(-12deg) } 50% { transform: translateY(-14px) rotate(168deg) } 100% { transform: translateY(0) rotate(348deg) } }
+      @keyframes boot-shadow { 0%,100% { transform: scaleX(1); opacity: .45 } 50% { transform: scaleX(.6); opacity: .2 } }
+      @keyframes boot-roast { 0%,100% { fill: #C4A882 } 50% { fill: #6B4426 } }
+      @media (prefers-reduced-motion: reduce) { .boot svg, .boot i, .boot ellipse { animation: none } }
+    </style>
+    <noscript><style>.boot { display: none }</style></noscript>
+  </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot" role="status" aria-label="Loading">
+        <svg width="35" height="48" viewBox="0 0 36 50" aria-hidden="true">
+          <ellipse cx="18" cy="25" rx="16" ry="23" fill="#C4A882" />
+          <path d="M18 3 C 9 14, 27 22, 18 32 C 13 38, 18 44, 18 47" fill="none" stroke="#1A0F0A" stroke-opacity=".75" stroke-width="2.6" stroke-linecap="round" />
+        </svg>
+        <i></i>
+        <span>Summit Nepali Coffee</span>
+      </div>
+      <noscript id="seo-summary"></noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

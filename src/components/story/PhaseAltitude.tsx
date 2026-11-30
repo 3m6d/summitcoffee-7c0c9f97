@@ -26,10 +26,10 @@ const PhaseAltitude = () => {
           <p className="font-body text-sm tracking-[0.3em] uppercase text-accent mb-6">
             Phase I — The Altitude
           </p>
-          <h2 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight mb-8">
+          <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight mb-8">
             Born in<br />
             <span className="italic" style={{ color: "hsl(var(--accent))" }}>the clouds.</span>
-          </h2>
+          </h1>
           <p className="font-body text-lg md:text-xl text-foreground/70 leading-relaxed max-w-md">
             At 1,600m, the air is thinner, and the coffee grows slower. Each bean develops a deeper complexity—a richness that only altitude can forge.
           </p>

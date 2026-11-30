@@ -6,7 +6,8 @@ import summitLogo from "@/assets/summit-logo.jpg";
 const navLinks = [
 { href: "/", label: "Home" },
 { href: "/shop", label: "Coffee" },
-{ href: "/story", label: "Our Story" }];
+{ href: "/story", label: "Our Story" },
+{ href: "/contact", label: "Contact" }];
 
 
 const Navbar = () => {
@@ -51,7 +52,8 @@ const Navbar = () => {
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
           className="md:hidden text-cream/70 hover:text-accent transition-colors p-1"
-          aria-label="Toggle menu">
+          aria-label="Toggle menu"
+          aria-expanded={mobileOpen}>
           
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -76,10 +78,10 @@ const Navbar = () => {
                 Bring the Summit Home
               </Link>
               <Link to="/contact" onClick={() => setMobileOpen(false)} className="font-body text-xs tracking-[0.15em] uppercase text-muted-foreground py-1">
-                Partners in Craft
+                Wholesale &amp; Custom Roasting
               </Link>
               <Link to="/contact" onClick={() => setMobileOpen(false)} className="font-body text-xs tracking-[0.15em] uppercase text-muted-foreground py-1">
-                Origin Direct
+                Green Beans
               </Link>
             </div>
             <Link

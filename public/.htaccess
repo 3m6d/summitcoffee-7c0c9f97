@@ -1,0 +1,78 @@
+# Summit Nepali Coffee — Hostinger (Apache / LiteSpeed) rules.
+# Uploaded to public_html/ together with the rest of dist/.
+
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # ---- 1. One canonical host: www → bare domain (301) ----
+  RewriteCond %{HTTP_HOST} ^www\.summitnepalicoffee\.com$ [NC]
+  RewriteRule ^ https://summitnepalicoffee.com%{REQUEST_URI} [R=301,L]
+
+  # ---- 2. HTTPS ----
+  # Prefer hPanel → Security → SSL → "Force HTTPS" (it is CDN-aware).
+  # If that toggle is unavailable, uncomment the three lines below.
+  # RewriteCond %{HTTPS} !=on
+  # RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  # RewriteRule ^ https://summitnepalicoffee.com%{REQUEST_URI} [R=301,L]
+
+  # ---- 3. Clean URLs: drop "index.html" and trailing slashes (301) ----
+  RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://summitnepalicoffee.com/ [R=301,L]
+  RewriteCond %{REQUEST_URI} ^/api/ [OR]
+  RewriteCond %{REQUEST_URI} ^/$
+  RewriteRule ^ - [S=1]
+  RewriteRule ^(.+)/$ https://summitnepalicoffee.com/$1 [R=301,L]
+
+  # ---- 4. Old / alternative URLs (301) ----
+  RewriteRule ^shop/nuwakot-reserve$ https://summitnepalicoffee.com/shop/kavre [R=301,L]
+  RewriteRule ^shop/himalayan-morning$ https://summitnepalicoffee.com/shop/lamjung [R=301,L]
+  RewriteRule ^shop/summit-dark$ https://summitnepalicoffee.com/shop/gorkha [R=301,L]
+  RewriteRule ^(our-story|about|about-us)$ https://summitnepalicoffee.com/story [R=301,L]
+  RewriteRule ^(coffee|products|store)$ https://summitnepalicoffee.com/shop [R=301,L]
+  RewriteRule ^(wholesale|contact-us)$ https://summitnepalicoffee.com/contact [R=301,L]
+
+  # The pre-rendered page files are internal; hide them from direct access.
+  RewriteCond %{THE_REQUEST} \s/_pages/ [NC]
+  RewriteRule ^ - [R=404,L]
+
+  # ---- 5. Home page and real files (JS, CSS, images, sitemap, PHP API) are served as-is ----
+  RewriteRule ^$ index.html [L]
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+  RewriteRule ^api(/|$) - [L]
+
+  # ---- 6. Each page has its own pre-rendered HTML (correct title/description for Google) ----
+  RewriteCond %{DOCUMENT_ROOT}/_pages/$1.html -f
+  RewriteRule ^(.+)$ _pages/$1.html [L]
+
+  # ---- 7. Anything else: let the app render it (shows the "not found" page, noindex) ----
+  RewriteRule ^ 404.html [L]
+</IfModule>
+
+# ---- Caching: hashed build files forever, HTML always fresh ----
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2?|png|jpe?g|svg|webp|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "^summit-logo\.jpg$|^og-image\.jpg$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml application/xml text/plain
+</IfModule>
