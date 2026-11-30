@@ -40,6 +40,8 @@ switch ($action) {
             respond(503, ['ok' => false, 'error' => 'Admin password is not set. See api/config.php.']);
         }
         rate_limit('login', 10);
+        // Second limit on the connecting address, which can't be spoofed with headers.
+        rate_limit('login-conn', 30, (string) ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0'));
         $user = is_string($in['username'] ?? null) ? $in['username'] : '';
         $pass = is_string($in['password'] ?? null) ? $in['password'] : '';
         $userOk = hash_equals((string) $c['admin_username'], $user);

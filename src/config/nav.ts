@@ -12,6 +12,7 @@ export const MAIN_NAV: NavItem[] = [
   { label: "Home", to: "/" },
   { label: "Coffee", to: "/shop" },
   { label: "Our Story", to: "/story" },
+  { label: "Journal", to: "/journal" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -19,6 +20,7 @@ export const FOOTER_NAV: NavItem[] = [
   { label: "Home", to: "/" },
   { label: "Coffee Collection", to: "/shop" },
   { label: "Our Story", to: "/story" },
+  { label: "Journal", to: "/journal" },
   { label: "Wholesale & Custom Roasting", to: "/contact?enquiry=wholesale" },
   { label: "Green Beans", to: "/contact?enquiry=green" },
   { label: "Contact", to: "/contact" },

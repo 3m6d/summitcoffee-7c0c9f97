@@ -122,10 +122,15 @@ function client_ip(): string
     return '0.0.0.0';
 }
 
-/** Throttle by IP + bucket using the rate_limits table. */
-function rate_limit(string $bucket, int $maxPerHour): void
+/**
+ * Throttle by IP + bucket using the rate_limits table.
+ * client_ip() honours forwarding headers, which a client can forge when no proxy
+ * overwrites them. Pass $ip = $_SERVER['REMOTE_ADDR'] for a limit that can't be
+ * dodged that way (behind a CDN it is shared per CDN node, so keep it generous).
+ */
+function rate_limit(string $bucket, int $maxPerHour, ?string $ip = null): void
 {
-    $ipHash = hash('sha256', client_ip() . '|' . $bucket);
+    $ipHash = hash('sha256', ($ip ?? client_ip()) . '|' . $bucket);
     $pdo = db();
     $pdo->prepare('DELETE FROM rate_limits WHERE created_at < (NOW() - INTERVAL 1 HOUR)')->execute();
     $stmt = $pdo->prepare('SELECT COUNT(*) FROM rate_limits WHERE ip_hash = ? AND bucket = ?');

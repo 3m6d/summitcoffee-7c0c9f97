@@ -58,7 +58,7 @@ const Navbar = () => {
 
       {/* Mobile menu */}
       {mobileOpen &&
-      <div className="md:hidden border-t animate-fade-up" style={{ borderColor: "hsl(var(--gold) / 0.1)", backgroundColor: "hsl(var(--espresso) / 0.95)", backdropFilter: "blur(20px)" }}>
+      <div className="md:hidden border-t animate-fade-up" style={{ borderColor: "hsl(var(--gold) / 0.1)", backgroundColor: "#000" }}>
           <div className="container mx-auto px-4 py-4 flex flex-col gap-3">
             {navLinks.map((link) =>
           <Link

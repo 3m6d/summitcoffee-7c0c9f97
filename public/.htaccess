@@ -36,6 +36,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^(our-story|about|about-us)$ https://summitnepalicoffee.com/story [R=301,L]
   RewriteRule ^(coffee|products|store)$ https://summitnepalicoffee.com/shop [R=301,L]
   RewriteRule ^(wholesale|contact-us)$ https://summitnepalicoffee.com/contact [R=301,L]
+  RewriteRule ^(blog|articles)$ https://summitnepalicoffee.com/journal [R=301,L]
 
   # The pre-rendered page files are internal; hide them from direct access.
   RewriteCond %{THE_REQUEST} \s/_pages/ [NC]
@@ -71,6 +72,12 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # Browsers remember to use HTTPS for a year (only sent on HTTPS responses).
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'"
+  # Only this site's own scripts may run; fonts from Google Fonts. If you add an
+  # external service (analytics, chat widget, embedded map), allow its domain here.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
 </IfModule>
 
 <IfModule mod_deflate.c>

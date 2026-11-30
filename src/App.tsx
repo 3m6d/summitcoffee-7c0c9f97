@@ -14,6 +14,8 @@ const OurStory = lazy(() => import("./pages/OurStory"));
 const Shop = lazy(() => import("./pages/Shop"));
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Journal = lazy(() => import("./pages/Journal"));
+const Article = lazy(() => import("./pages/Article"));
 const Admin = lazy(() => import("./pages/Admin"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -34,7 +36,10 @@ const App = () => (
             <Route path="/shop" element={<Shop />} />
             <Route path="/shop/:id" element={<ProductDetail />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/journal" element={<Journal />} />
+            <Route path="/journal/:slug" element={<Article />} />
             <Route path="/admin" element={<Admin />} />
+            <Route path="/blog" element={<Navigate to="/journal" replace />} />
             {/* Common alternative URLs people type or old links use */}
             <Route path="/our-story" element={<Navigate to="/story" replace />} />
             <Route path="/about" element={<Navigate to="/story" replace />} />

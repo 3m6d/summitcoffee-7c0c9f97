@@ -7,6 +7,7 @@
  * Keep this file free of asset imports and "@/" aliases — vite.config imports it.
  */
 import { SITE } from "./site";
+import { articles } from "../data/articles";
 
 export interface PageSeo {
   path: string;
@@ -159,6 +160,60 @@ export const PAGES: PageSeo[] = [
     priority: 0.7,
     jsonLd: [breadcrumb([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])],
   },
+  {
+    path: "/journal",
+    title: "Journal – Nepali Specialty Coffee Guides | Summit Nepali Coffee",
+    description:
+      "Guides to specialty grade coffee in Nepal, the country's best quality coffee by district, and how the Himalayan belt shapes Nepali Arabica.",
+    summary: articles.map((a) => `${a.title}. ${a.excerpt}`).join(" "),
+    changefreq: "weekly",
+    priority: 0.7,
+    jsonLd: [
+      breadcrumb([{ name: "Home", path: "/" }, { name: "Journal", path: "/journal" }]),
+      {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        name: `${SITE.name} Journal`,
+        url: `${SITE.url}/journal`,
+        publisher: { "@id": `${SITE.url}/#organization` },
+        blogPost: articles.map((a) => ({
+          "@type": "BlogPosting",
+          headline: a.title,
+          url: `${SITE.url}/journal/${a.slug}`,
+          datePublished: a.published,
+        })),
+      },
+    ],
+  },
+  ...articles.map((a) => ({
+    path: `/journal/${a.slug}`,
+    title: `${a.seoTitle} | Summit Nepali Coffee`,
+    description: a.description,
+    summary: `${a.title}. ${a.excerpt}`,
+    changefreq: "monthly" as const,
+    priority: 0.7,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: a.title,
+        description: a.description,
+        keywords: a.keywords.join(", "),
+        datePublished: a.published,
+        dateModified: a.updated,
+        inLanguage: "en",
+        image: [OG_IMAGE],
+        mainEntityOfPage: `${SITE.url}/journal/${a.slug}`,
+        author: { "@id": `${SITE.url}/#organization` },
+        publisher: { "@id": `${SITE.url}/#organization` },
+      },
+      breadcrumb([
+        { name: "Home", path: "/" },
+        { name: "Journal", path: "/journal" },
+        { name: a.title, path: `/journal/${a.slug}` },
+      ]),
+    ],
+  })),
   {
     path: "/admin",
     title: "Admin | Summit Nepali Coffee",

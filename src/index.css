@@ -75,7 +75,7 @@
 @layer utilities {
   .glass-nav {
     @apply backdrop-blur-xl border-b;
-    background: hsl(var(--espresso) / 0.7);
+    background: #000;
     border-color: hsl(var(--gold) / 0.15);
   }
 

@@ -86,7 +86,8 @@ const prerenderSeo = (): Plugin => ({
 // https://vitejs.dev/config/
 export default defineConfig(() => ({
   server: {
-    host: "::",
+    // Local machine only. Use `npm run dev -- --host` to test from a phone on your Wi-Fi.
+    host: "localhost",
     port: 8080,
     hmr: {
       overlay: false,
