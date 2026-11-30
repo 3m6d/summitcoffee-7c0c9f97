@@ -11,7 +11,7 @@ export const SITE: {
 } = {
   name: "Summit Nepali Coffee",
   url: "https://summitnepalicoffee.com",
-  email: "info@summitnepali.coffee",
+  email: "summitnepalicoffee@gmail.com",
   whatsapp: "",
   phoneDisplay: "",
   city: "Kathmandu",

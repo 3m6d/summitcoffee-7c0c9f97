@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState, type FormEvent } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Coffee, Store, Leaf, X, Send, CheckCircle, Facebook, Instagram, Mail, MessageCircle, Phone } from "lucide-react";
 import { BeanIcon } from "@/components/BeanLoader";
 import { ApiError, submitContact, type MessageType } from "@/lib/api";
@@ -153,12 +153,24 @@ const ContactHub = () => {
   const [sendError, setSendError] = useState("");
   const [reference, setReference] = useState("");
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { ref, isVisible } = useScrollAnimation(0.1);
+
+  // Deep links such as /contact?enquiry=wholesale open that form directly.
+  const enquiry = searchParams.get("enquiry");
+  useEffect(() => {
+    if (enquiry === "wholesale" || enquiry === "green" || enquiry === "general") {
+      setActiveCard(enquiry);
+      setSendState("idle");
+      setSendError("");
+    }
+  }, [enquiry]);
 
   const closeModal = () => {
     setActiveCard(null);
     setSendState("idle");
     setSendError("");
+    if (enquiry) setSearchParams({}, { replace: true });
   };
 
   const handleSend = async (e: FormEvent<HTMLFormElement>) => {
@@ -221,10 +233,10 @@ const ContactHub = () => {
             Whether you brew at home, run a café, or source green beans—we have a path for you.
           </p>
           <div className="flex items-center justify-center gap-5">
-            <a href="https://www.facebook.com/summitnepalicoffee/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors">
+            <a href={SITE.facebook} target="_blank" rel="noopener noreferrer" aria-label="Summit Nepali Coffee on Facebook" className="text-muted-foreground hover:text-accent transition-colors">
               <Facebook size={22} />
             </a>
-            <a href="https://www.instagram.com/summitnepalicoffee/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-accent transition-colors">
+            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Summit Nepali Coffee on Instagram" className="text-muted-foreground hover:text-accent transition-colors">
               <Instagram size={22} />
             </a>
           </div>

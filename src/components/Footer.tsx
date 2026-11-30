@@ -1,9 +1,11 @@
 import { Facebook, Instagram, Mail, MessageCircle, Phone } from "lucide-react";
 import { SITE, whatsappLink } from "@/config/site";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { FOOTER_NAV } from "@/config/nav";
 import summitLogo from "@/assets/summit-logo.jpg";
 
 const Footer = () => {
+  const { pathname, search } = useLocation();
   return (
     <footer className="border-t py-16" style={{ backgroundColor: "#1A0F0A", borderColor: "hsl(var(--border))" }}>
       <div className="container mx-auto px-6">
@@ -33,13 +35,22 @@ const Footer = () => {
           {/* Links */}
           <div>
             <h4 className="font-display text-sm tracking-wider text-cream mb-4">EXPLORE</h4>
-            <div className="space-y-3">
-              <Link to="/" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Home</Link>
-              <Link to="/shop" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Coffee Collection</Link>
-              <Link to="/story" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Our Story</Link>
-              <Link to="/contact" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Wholesale &amp; Custom Roasting</Link>
-              <Link to="/contact" className="block font-body text-sm text-muted-foreground hover:text-gold transition-colors">Contact</Link>
-            </div>
+            <nav aria-label="Footer" className="space-y-3">
+              {FOOTER_NAV.map((item) => {
+                const active = pathname + search === item.to;
+                return (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => { if (active) window.scrollTo({ top: 0, behavior: "smooth" }); }}
+                    className={`block font-body text-sm transition-colors hover:text-gold ${active ? "text-gold" : "text-muted-foreground"}`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
           </div>
 
           {/* Contact */}

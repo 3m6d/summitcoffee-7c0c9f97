@@ -2,12 +2,9 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import summitLogo from "@/assets/summit-logo.jpg";
+import { MAIN_NAV } from "@/config/nav";
 
-const navLinks = [
-{ href: "/", label: "Home" },
-{ href: "/shop", label: "Coffee" },
-{ href: "/story", label: "Our Story" },
-{ href: "/contact", label: "Contact" }];
+const navLinks = MAIN_NAV.map(({ to, label }) => ({ href: to, label }));
 
 
 const Navbar = () => {
@@ -77,10 +74,10 @@ const Navbar = () => {
               <Link to="/shop" onClick={() => setMobileOpen(false)} className="font-body text-xs tracking-[0.15em] uppercase text-muted-foreground py-1">
                 Bring the Summit Home
               </Link>
-              <Link to="/contact" onClick={() => setMobileOpen(false)} className="font-body text-xs tracking-[0.15em] uppercase text-muted-foreground py-1">
+              <Link to="/contact?enquiry=wholesale" onClick={() => setMobileOpen(false)} className="font-body text-xs tracking-[0.15em] uppercase text-muted-foreground py-1">
                 Wholesale &amp; Custom Roasting
               </Link>
-              <Link to="/contact" onClick={() => setMobileOpen(false)} className="font-body text-xs tracking-[0.15em] uppercase text-muted-foreground py-1">
+              <Link to="/contact?enquiry=green" onClick={() => setMobileOpen(false)} className="font-body text-xs tracking-[0.15em] uppercase text-muted-foreground py-1">
                 Green Beans
               </Link>
             </div>
