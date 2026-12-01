@@ -52,8 +52,9 @@ ErrorDocument 404 /404.html
   RewriteCond %{DOCUMENT_ROOT}/_pages/$1.html -f
   RewriteRule ^(.+)$ _pages/$1.html [L]
 
-  # ---- 7. Anything else: let the app render it (shows the "not found" page, noindex) ----
-  RewriteRule ^ 404.html [L]
+  # ---- 7. Anything else: real 404 status (ErrorDocument serves 404.html, noindex) ----
+  # Serving 404.html with a 200 status would be a "soft 404" in Google Search Console.
+  RewriteRule ^ - [R=404,L]
 </IfModule>
 
 # ---- Caching: hashed build files forever, HTML always fresh ----
