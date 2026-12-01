@@ -28,7 +28,7 @@ const features = [
   {
     icon: Store,
     title: "Retail & wholesale",
-    text: "1 kg bags at Rs 3,200, with 500 g and 250 g also available for homes, cafés, hotels and resellers.",
+    text: "1 kg Rs 3,200, 500 g Rs 1,950 and 250 g Rs 999, for homes, cafés, hotels and resellers.",
   },
 ];
 

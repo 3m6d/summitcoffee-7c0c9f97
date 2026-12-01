@@ -3,7 +3,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectFade, Autoplay, Pagination } from "swiper/modules";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import summitProduct from "@/assets/summit-product.png";
+import summitProduct from "@/assets/summit-product-hd.webp";
 import nepalMapImg from "@/assets/nepal-map-outline.png";
 import heroMountains from "@/assets/hero-mountains.jpg";
 import "swiper/css";

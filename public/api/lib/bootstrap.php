@@ -20,7 +20,8 @@ const GRINDS = [
     'filter'       => 'Ground – Filter / Pour-over',
     'french-press' => 'Ground – French press',
 ];
-const PRICE_PER_KG_NPR = 3200;
+/** Retail price per bag in NPR. Keep in sync with src/data/products.ts. */
+const BAG_PRICES_NPR = ['1kg' => 3200, '500g' => 1950, '250g' => 999];
 const MESSAGE_TYPES = ['general', 'wholesale', 'green', 'custom_roast'];
 
 header('Content-Type: application/json; charset=utf-8');

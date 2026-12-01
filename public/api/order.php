@@ -40,7 +40,7 @@ if ($errors) {
 
 rate_limit('submit', (int) (config()['rate_limit_per_hour'] ?? 10));
 
-$unitPrice = $size === '1kg' ? PRICE_PER_KG_NPR : null;
+$unitPrice = BAG_PRICES_NPR[$size];
 
 $pdo = db();
 $pdo->beginTransaction();
@@ -79,7 +79,7 @@ $summary = sprintf(
     PRODUCTS[$productId],
     ROASTS[$roast],
     GRINDS[$grind],
-    $unitPrice !== null ? 'Rs ' . number_format($unitPrice * $quantity) . ' (Rs ' . number_format($unitPrice) . '/kg)' : 'on request'
+    'Rs ' . number_format($unitPrice * $quantity) . ' (Rs ' . number_format($unitPrice) . ' per ' . SIZES[$size] . ' bag)'
 );
 
 notify(

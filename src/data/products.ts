@@ -2,13 +2,15 @@ import summitBag from "@/assets/summit-bag-1kg.webp";
 
 export type RoastLevel = "light" | "medium" | "dark";
 
-/** Only the 1 kg bag has a public price. 500 g and 250 g are available on request. */
+/** Retail price per bag (NPR). Keep in sync with src/config/seo.ts and public/api/lib/bootstrap.php. */
 export const PRICE_PER_KG_NPR = 3200;
+export const PRICE_500G_NPR = 1950;
+export const PRICE_250G_NPR = 999;
 
 export const PACK_SIZES = [
   { id: "1kg", label: "1 kg", price: PRICE_PER_KG_NPR },
-  { id: "500g", label: "500 g", price: null },
-  { id: "250g", label: "250 g", price: null },
+  { id: "500g", label: "500 g", price: PRICE_500G_NPR },
+  { id: "250g", label: "250 g", price: PRICE_250G_NPR },
 ] as const;
 export type PackSizeId = (typeof PACK_SIZES)[number]["id"];
 

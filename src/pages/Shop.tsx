@@ -5,7 +5,7 @@ import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import nepalSvg from "@/assets/nepal-districts.svg";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { products, PRICE_PER_KG_NPR, formatNpr, type RoastLevel } from "@/data/products";
+import { products, PRICE_PER_KG_NPR, PRICE_500G_NPR, PRICE_250G_NPR, formatNpr, type RoastLevel } from "@/data/products";
 
 const roastOptions: { level: RoastLevel; label: string }[] = [
   { level: "light", label: "Light" },
@@ -83,7 +83,9 @@ const Shop = () => {
               style={{ borderColor: "hsl(var(--accent) / 0.2)", backgroundColor: "hsl(var(--accent) / 0.05)" }}>
               <span><strong>{formatNpr(PRICE_PER_KG_NPR)}</strong> per kg</span>
               <span aria-hidden="true">·</span>
-              <span>Also in 500 g &amp; 250 g</span>
+              <span>500 g <strong>{formatNpr(PRICE_500G_NPR)}</strong></span>
+              <span aria-hidden="true">·</span>
+              <span>250 g <strong>{formatNpr(PRICE_250G_NPR)}</strong></span>
               <span aria-hidden="true">·</span>
               <span>Retail &amp; wholesale</span>
             </div>
@@ -149,6 +151,7 @@ const Shop = () => {
                       <div>
                         <span className="font-display text-2xl font-bold text-accent">{formatNpr(PRICE_PER_KG_NPR)}</span>
                         <span className="font-body text-xs text-muted-foreground"> / kg</span>
+                        <span className="block font-body text-xs text-muted-foreground mt-1">500 g {formatNpr(PRICE_500G_NPR)} · 250 g {formatNpr(PRICE_250G_NPR)}</span>
                       </div>
                       <Link
                         to={`/shop/${product.id}#order`}

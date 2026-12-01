@@ -1,3 +1,5 @@
+import { PRICE_500G_NPR, PRICE_250G_NPR, formatNpr } from "@/data/products";
+
 interface ProductCardProps {
   name: string;
   origin: string;
@@ -35,7 +37,7 @@ const ProductCard = ({ name, origin, altitude, price, image }: ProductCardProps)
             Order Now
           </span>
         </div>
-        <p className="font-body text-xs text-muted-foreground mb-4">Also in 500 g &amp; 250 g</p>
+        <p className="font-body text-xs text-muted-foreground mb-4">500 g {formatNpr(PRICE_500G_NPR)} · 250 g {formatNpr(PRICE_250G_NPR)}</p>
 
         {/* Roasted-to-order signature */}
         <div className="border-t border-border pt-3 flex items-center gap-2">

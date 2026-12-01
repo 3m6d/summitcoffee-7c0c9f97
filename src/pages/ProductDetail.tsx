@@ -135,11 +135,11 @@ const ProductDetail = () => {
                     <button key={p.id} type="button" onClick={() => setSize(p.id)} aria-pressed={size === p.id}
                       className="px-3 py-3 rounded-sm border text-center transition-all duration-300" style={chip(size === p.id)}>
                       <span className="block font-body text-sm text-foreground font-medium">{p.label}</span>
-                      <span className="block font-body text-xs text-muted-foreground mt-0.5">{p.price ? formatNpr(p.price) : "Price on request"}</span>
+                      <span className="block font-body text-xs text-muted-foreground mt-0.5">{formatNpr(p.price)}</span>
                     </button>
                   ))}
                 </div>
-                <p className="font-body text-xs text-muted-foreground mt-2">500 g and 250 g bags are available for both retail and wholesale — we'll confirm the price with you.</p>
+                <p className="font-body text-xs text-muted-foreground mt-2">Retail prices. Buying in bulk for a café or shop? Ask us for wholesale pricing.</p>
               </fieldset>
 
               {/* Grind */}
@@ -155,7 +155,7 @@ const ProductDetail = () => {
               {/* Price + Qty */}
               <div className="flex items-center gap-6">
                 <span className="font-display text-4xl font-bold text-accent">
-                  {pack.price ? formatNpr(pack.price * qty) : "On request"}
+                  {formatNpr(pack.price * qty)}
                 </span>
                 <div className="flex items-center border rounded-sm" style={{ borderColor: "hsl(var(--border))" }}>
                   <button type="button" aria-label="Decrease quantity" onClick={() => setQty(Math.max(1, qty - 1))}

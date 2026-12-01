@@ -51,7 +51,7 @@ Run `npm run build` and upload `dist/` again. Your server's `api/config.php` is 
 
 ## How orders work
 
-1. The customer picks coffee, roast (light / medium / dark / custom), size (1 kg Rs 3,200; 500 g and 250 g on request) and grind, then sends name, phone, address and notes.
+1. The customer picks coffee, roast (light / medium / dark / custom), size (1 kg Rs 3,200; 500 g Rs 1,950; 250 g Rs 999) and grind, then sends name, phone, address and notes.
 2. The order is saved in MySQL with a reference like `SNC-00012`. The customer gets a button to send the same order to your WhatsApp.
 3. You see it in `/admin`. Call or WhatsApp the customer with one tap, agree price, delivery and payment, then move the status: new → confirmed → roasting → dispatched → delivered.
 4. Optional: set `notify_email` in `config.php` to also get every order by email.

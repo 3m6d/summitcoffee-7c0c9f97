@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import ProductCard from "./ProductCard";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { products, PRICE_PER_KG_NPR, formatNpr } from "@/data/products";
-import summitProduct from "@/assets/summit-product.png";
+import summitProduct from "@/assets/summit-product-hd.webp";
 
 const ProductSection = () => {
   const { ref, isVisible } = useScrollAnimation();

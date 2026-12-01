@@ -31,6 +31,8 @@ export const SEO_PRODUCTS = [
 ] as const;
 
 export const PRICE_PER_KG_NPR = 3200;
+export const PRICE_500G_NPR = 1950;
+export const PRICE_250G_NPR = 999;
 
 const organization = {
   "@context": "https://schema.org",
@@ -78,15 +80,29 @@ const productSchema = (p: (typeof SEO_PRODUCTS)[number]) => ({
   countryOfOrigin: "NP",
   url: `${SITE.url}/shop/${p.id}`,
   offers: {
-    "@type": "Offer",
-    price: PRICE_PER_KG_NPR,
+    "@type": "AggregateOffer",
+    lowPrice: PRICE_250G_NPR,
+    highPrice: PRICE_PER_KG_NPR,
     priceCurrency: "NPR",
-    availability: "https://schema.org/InStock",
-    url: `${SITE.url}/shop/${p.id}`,
-    seller: { "@id": `${SITE.url}/#organization` },
-    eligibleQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "KGM" },
+    offerCount: 3,
+    offers: [
+      { grams: 1000, price: PRICE_PER_KG_NPR },
+      { grams: 500, price: PRICE_500G_NPR },
+      { grams: 250, price: PRICE_250G_NPR },
+    ].map(({ grams, price }) => ({
+      "@type": "Offer",
+      name: `${grams === 1000 ? "1 kg" : `${grams} g`} bag`,
+      price,
+      priceCurrency: "NPR",
+      availability: "https://schema.org/InStock",
+      url: `${SITE.url}/shop/${p.id}`,
+      seller: { "@id": `${SITE.url}/#organization` },
+      eligibleQuantity: { "@type": "QuantitativeValue", value: grams, unitCode: "GRM" },
+    })),
   },
 });
+
+const PRICE_LINE = "1 kg Rs 3,200 · 500 g Rs 1,950 · 250 g Rs 999";
 
 export const PAGES: PageSeo[] = [
   {
@@ -94,7 +110,7 @@ export const PAGES: PageSeo[] = [
     title: "Summit Nepali Coffee | Specialty Arabica Roasted to Order in Nepal",
     description: SITE.defaultDescription,
     summary:
-      "Summit Nepali Coffee roasts single-origin Arabica from Kavre (1,200 masl), Gorkha (1,400 masl) and Lamjung (up to 1,600 masl) in our own factory on a 15 kg commercial roaster, with over 12 years of roasting experience. 1 kg Rs 3,200; also available in 500 g and 250 g for retail and wholesale. Custom roast profiles for cafés.",
+      `Summit Nepali Coffee roasts single-origin Arabica from Kavre (1,200 masl), Gorkha (1,400 masl) and Lamjung (up to 1,600 masl) in our own factory on a 15 kg commercial roaster, with over 12 years of roasting experience. ${PRICE_LINE}, for retail and wholesale. Custom roast profiles for cafés.`,
     changefreq: "weekly",
     priority: 1,
     jsonLd: [organization, website],
@@ -103,9 +119,9 @@ export const PAGES: PageSeo[] = [
     path: "/shop",
     title: "Shop Nepali Coffee Beans – Kavre, Gorkha & Lamjung | Summit Nepali Coffee",
     description:
-      "Order single-origin Nepali Arabica: Kavre, Gorkha and Lamjung. Rs 3,200 per kg, also in 500 g and 250 g. Light, medium, dark or custom roast, whole bean or ground. Nationwide delivery.",
+      "Order single-origin Nepali Arabica: Kavre, Gorkha and Lamjung. 1 kg Rs 3,200, 500 g Rs 1,950, 250 g Rs 999. Light, medium, dark or custom roast, whole bean or ground. Nationwide delivery.",
     summary:
-      "Shop Nepali specialty coffee: Kavre Arabica (1,200 masl), Gorkha Arabica (1,400 masl) and Lamjung Arabica (up to 1,600 masl). 1 kg Rs 3,200. 500 g and 250 g bags also available for retail and wholesale. Choose light, medium, dark or a custom roast.",
+      `Shop Nepali specialty coffee: Kavre Arabica (1,200 masl), Gorkha Arabica (1,400 masl) and Lamjung Arabica (up to 1,600 masl). ${PRICE_LINE}. Retail and wholesale. Choose light, medium, dark or a custom roast.`,
     changefreq: "weekly",
     priority: 0.9,
     jsonLd: [
@@ -125,8 +141,8 @@ export const PAGES: PageSeo[] = [
   ...SEO_PRODUCTS.map((p) => ({
     path: `/shop/${p.id}`,
     title: `${p.name} Coffee (${p.altitude}) – ${p.district}, Nepal | Summit Nepali Coffee`,
-    description: `${p.name}: single-origin coffee from ${p.district}, Nepal, grown at ${p.altitude}. Notes of ${p.notes}. Rs 3,200/kg, also 500 g & 250 g. Roasted to order.`,
-    summary: `${p.name} — single-origin Arabica from ${p.district}, Nepal, grown at ${p.altitude}. Tasting notes: ${p.notes}. 1 kg Rs 3,200; 500 g and 250 g available. Roasted to order in our own factory.`,
+    description: `${p.name}: single-origin coffee from ${p.district}, Nepal, grown at ${p.altitude}. Notes of ${p.notes}. From Rs 999 (250 g). Roasted to order.`,
+    summary: `${p.name} — single-origin Arabica from ${p.district}, Nepal, grown at ${p.altitude}. Tasting notes: ${p.notes}. ${PRICE_LINE}. Roasted to order in our own factory.`,
     changefreq: "monthly" as const,
     priority: 0.8,
     jsonLd: [

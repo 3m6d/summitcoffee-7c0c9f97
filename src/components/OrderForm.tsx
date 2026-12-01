@@ -64,7 +64,7 @@ const OrderForm = ({ product, roast, size, grind, quantity }: OrderFormProps) =>
   const pack = PACK_SIZES.find((p) => p.id === size)!;
   const grindLabel = GRIND_OPTIONS.find((g) => g.id === grind)!.label;
   const roastLabel = roast === "custom" ? "Custom profile" : roast[0].toUpperCase() + roast.slice(1);
-  const priceText = pack.price ? `${formatNpr(pack.price * quantity)} (${formatNpr(pack.price)}/kg)` : "Price on request";
+  const priceText = `${formatNpr(pack.price * quantity)} (${formatNpr(pack.price)} per ${pack.label} bag)`;
 
   const summary = [
     `${quantity} × ${pack.label} ${product.name} (${product.altitude})`,

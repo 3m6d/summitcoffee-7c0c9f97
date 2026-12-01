@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS orders (
   size           VARCHAR(10)  NOT NULL,
   grind          VARCHAR(20)  NOT NULL,
   quantity       SMALLINT UNSIGNED NOT NULL,
-  unit_price_npr INT UNSIGNED NULL COMMENT 'NULL = price on request (500 g / 250 g)',
+  unit_price_npr INT UNSIGNED NULL COMMENT 'Retail price per bag at the time of the order (NULL on older 500 g / 250 g orders)',
   name           VARCHAR(120) NOT NULL,
   phone          VARCHAR(40)  NOT NULL,
   email          VARCHAR(190) NULL,
